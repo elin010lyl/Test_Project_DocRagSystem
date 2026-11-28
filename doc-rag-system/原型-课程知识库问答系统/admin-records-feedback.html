@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>记录与反馈 · 课程知识库问答系统</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .admin-rf-q{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .admin-rf-loading .spinner{border-color:var(--border-strong);border-top-color:var(--text-sub)}
+  .admin-rf-modal .qa-q{margin:16px 0 12px}
+  .admin-rf-modal .qa-a{margin-bottom:14px}
+</style>
+</head>
+<body data-page="admin-records-feedback" data-role="admin">
+  <aside class="app-nav">
+    <div class="nav-brand">
+      <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+      <div class="brand-text"><strong>课程知识库</strong><span>有依据 · 可核实</span></div>
+    </div>
+    <div class="nav-role">管理员通道</div>
+    <nav class="nav-list">
+      <a class="nav-item" data-nav="admin-review" href="admin-review.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>文档审核</span></a>
+      <a class="nav-item" data-nav="admin-docs" href="admin-docs.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span>全部文档</span></a>
+      <a class="nav-item active" data-nav="admin-records-feedback" href="admin-records-feedback.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg><span>记录与反馈</span></a>
+    </nav>
+    <div class="nav-foot">
+      <div class="nav-user"><span class="avatar" id="navAvatar"></span>
+        <div class="nav-user-meta"><strong id="navUserName"></strong><span id="navRoleName"></span></div></div>
+      <button class="btn btn-ghost btn-sm nav-logout" id="logoutBtn" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>退出登录</span></button>
+    </div>
+  </aside>
+
+  <main class="app-content">
+    <div class="page-header reveal">
+      <div>
+        <h1>记录与反馈</h1>
+        <p class="page-sub">查看全部问答记录，复核学生反馈</p>
+      </div>
+    </div>
+
+    <div class="filter-bar reveal d1">
+      <button class="chip active" id="tabRecords" type="button" data-tab="records">问答记录</button>
+      <button class="chip" id="tabFeedbacks" type="button" data-tab="feedbacks">反馈复核</button>
+    </div>
+
+    <!-- Tab 1：问答记录 -->
+    <section id="recordsPane">
+      <div class="filter-bar reveal d1">
+        <input class="input" id="fKeyword" type="text" placeholder="搜索问题或答案关键词">
+        <select class="select" id="fType">
+          <option value="all">全部类型</option>
+          <option value="normal">正常回答</option>
+          <option value="no_evidence">无依据提示</option>
+          <option value="model_unavailable">服务不可用</option>
+        </select>
+        <button class="btn btn-primary btn-sm" id="filterBtn" type="button">筛选</button>
+        <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">重置</button>
+      </div>
+      <div class="table-wrap reveal d1">
+        <table class="table">
+          <thead>
+            <tr><th>编号</th><th>学生</th><th>问题</th><th>类型</th><th>反馈</th><th>提问时间</th><th>操作</th></tr>
+          </thead>
+          <tbody id="recordBody">
+            <tr><td colspan="7" style="text-align:center;padding:36px"><span class="spinner"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 2：反馈复核 -->
+    <section id="feedbacksPane" hidden>
+      <div class="table-wrap reveal d1">
+        <table class="table">
+          <thead>
+            <tr><th>编号</th><th>学生</th><th>关联问题</th><th>反馈</th><th>备注</th><th>复核状态</th><th>反馈时间</th><th>操作</th></tr>
+          </thead>
+          <tbody id="fbBody">
+            <tr><td colspan="8" style="text-align:center;padding:36px"><span class="spinner"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 问答详情弹窗 -->
+  <div class="modal-overlay" id="recordModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>问答详情</h3>
+        <button class="modal-close" type="button" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body admin-rf-modal" id="recordDetail"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="mock.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var App = window.App, API = window.API;
+      App.requireAuth("admin");
+      var recordBody = document.getElementById("recordBody");
+      var fbBody = document.getElementById("fbBody");
+      var records = [];
+      var feedbacks = [];
+      var recordsLoaded = false;
+      var fbLoaded = false;
+      var LOADING_ROW = function (n) { return '<tr><td colspan="' + n + '" style="text-align:center;padding:36px"><span class="spinner"></span></td></tr>'; };
+
+      function setBtnLoading(btn, text) {
+        btn.classList.add("admin-rf-loading");
+        var old = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span><span>' + text + "</span>";
+        return function () { btn.disabled = false; btn.classList.remove("admin-rf-loading"); btn.innerHTML = old; };
+      }
+
+      /* ================= Tab 切换 ================= */
+      var tabRecords = document.getElementById("tabRecords");
+      var tabFeedbacks = document.getElementById("tabFeedbacks");
+      var recordsPane = document.getElementById("recordsPane");
+      var feedbacksPane = document.getElementById("feedbacksPane");
+
+      function switchTab(isRecords) {
+        tabRecords.classList.toggle("active", isRecords);
+        tabFeedbacks.classList.toggle("active", !isRecords);
+        recordsPane.hidden = !isRecords;
+        feedbacksPane.hidden = isRecords;
+        if (isRecords && !recordsLoaded) loadRecords();
+        if (!isRecords && !fbLoaded) loadFb();
+      }
+      tabRecords.addEventListener("click", function () { switchTab(true); });
+      tabFeedbacks.addEventListener("click", function () { switchTab(false); });
+
+      /* ================= Tab 1：问答记录 ================= */
+      function loadRecords() {
+        recordsLoaded = true;
+        recordBody.innerHTML = LOADING_ROW(7);
+        API.fetchAllRecords({
+          keyword: document.getElementById("fKeyword").value.trim(),
+          type: document.getElementById("fType").value
+        }).then(function (list) { records = list; renderRecords(); });
+      }
+
+      function renderRecords() {
+        if (!records.length) {
+          recordBody.innerHTML = '<tr><td colspan="7"><div class="empty-state">' + App.icon("message-square-text") + "<p>暂无问答记录</p></div></td></tr>";
+          return;
+        }
+        recordBody.innerHTML = records.map(function (r) {
+          var fbCell = r.feedback
+            ? App.fbTag(r.feedback.type) + '<div class="cell-sub">' + App.esc(r.feedback.comment || "—") + "</div>"
+            : '<span class="cell-sub">未反馈</span>';
+          return "<tr>" +
+            '<td class="cell-no">' + App.qaNo(r.id) + "</td>" +
+            "<td>" + App.esc(r.studentName) + "</td>" +
+            '<td><div class="cell-title admin-rf-q" title="' + App.esc(r.question) + '">' + App.esc(r.question) + "</div></td>" +
+            "<td>" + App.typeTag(r.type) + "</td>" +
+            "<td>" + fbCell + "</td>" +
+            "<td>" + App.esc(r.askedAt) + "</td>" +
+            '<td><button class="btn btn-ghost btn-sm view" type="button" data-id="' + r.id + '">' + App.icon("eye") + "<span>查看</span></button></td>" +
+            "</tr>";
+        }).join("");
+      }
+
+      document.getElementById("filterBtn").addEventListener("click", loadRecords);
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        document.getElementById("fKeyword").value = "";
+        document.getElementById("fType").value = "all";
+        loadRecords();
+      });
+
+      recordBody.addEventListener("click", function (e) {
+        var b = e.target.closest("button.view");
+        if (b) openRecord(b.dataset.id);
+      });
+
+      function openRecord(id) {
+        var r = records.find(function (x) { return x.id === id; });
+        if (!r) return;
+        var html = '<dl class="meta-grid">' +
+          "<dt>编号</dt><dd>" + App.qaNo(r.id) + "</dd>" +
+          "<dt>学生</dt><dd>" + App.esc(r.studentName) + "</dd>" +
+          "<dt>提问时间</dt><dd>" + App.esc(r.askedAt) + "</dd>" +
+          "<dt>类型</dt><dd>" + App.typeTag(r.type) + "</dd>" +
+          "<dt>反馈</dt><dd>" + (r.feedback ? App.fbTag(r.feedback.type) : '<span class="cell-sub">未反馈</span>') + "</dd>";
+        if (r.feedback) {
+          html += "<dt>反馈备注</dt><dd>" + App.esc(r.feedback.comment || "—") + "</dd>" +
+            "<dt>反馈时间</dt><dd>" + App.esc(r.feedback.createdAt) + "</dd>";
+        }
+        html += "</dl>" + '<div class="qa-q">' + App.esc(r.question) + "</div>";
+        if (r.type === "normal") {
+          html += '<div class="qa-a">' + App.esc(r.answer) + "</div>";
+          if (r.sources && r.sources.length) {
+            html += '<div class="source-list">' + r.sources.map(function (s) {
+              return '<div class="source-card">' +
+                '<div class="source-head">' + App.icon("link-2", "icon icon-sm") +
+                "<span>" + App.esc(s.docTitle) + "</span>" +
+                '<span class="source-loc">' + App.esc(s.location) + "</span>" +
+                '<button class="source-toggle" type="button">展开摘录</button></div>' +
+                '<p class="source-snippet">' + App.esc(s.snippet) + "</p>" +
+                "</div>";
+            }).join("") + "</div>";
+          }
+        } else {
+          var strongTxt = r.type === "no_evidence" ? "知识库中没有找到相关依据" : "回答服务暂不可用";
+          var msg = r.type === "no_evidence"
+            ? "暂不生成回答。请尝试换一种问法，或等待教师补充相关资料。"
+            : "请稍后重试。文档管理、问答记录、反馈等功能不受影响。";
+          html += '<div class="degraded">' + App.icon("alert-triangle") + "<div><strong>" + strongTxt + "</strong>" + App.esc(msg) + "</div></div>";
+        }
+        document.getElementById("recordDetail").innerHTML = html;
+        App.openModal("recordModal");
+      }
+
+      /* 来源摘录展开 / 收起（事件委托） */
+      document.getElementById("recordDetail").addEventListener("click", function (e) {
+        var t = e.target.closest(".source-toggle");
+        if (!t) return;
+        var card = t.closest(".source-card");
+        card.classList.toggle("expanded");
+        t.textContent = card.classList.contains("expanded") ? "收起摘录" : "展开摘录";
+      });
+      document.querySelector("#recordModal .modal-close").addEventListener("click", function () { App.closeModal("recordModal"); });
+
+      /* ================= Tab 2：反馈复核 ================= */
+      function loadFb() {
+        fbLoaded = true;
+        fbBody.innerHTML = LOADING_ROW(8);
+        API.fetchAllFeedbacks().then(function (list) { feedbacks = list; renderFb(); });
+      }
+
+      function renderFb() {
+        if (!feedbacks.length) {
+          fbBody.innerHTML = '<tr><td colspan="8"><div class="empty-state">' + App.icon("thumbs-up") + "<p>暂无反馈</p></div></td></tr>";
+          return;
+        }
+        fbBody.innerHTML = feedbacks.map(function (f) {
+          var reviewCell = App.reviewTag(f.reviewStatus) +
+            (f.reviewStatus !== "pending" && f.reviewerName
+              ? '<div class="cell-sub">' + App.esc(f.reviewerName) + " · " + App.esc(f.reviewedAt) + "</div>"
+              : "");
+          var opCell = f.reviewStatus === "pending"
+            ? '<div class="actions-cell"><button class="btn btn-primary btn-sm confirm" type="button" data-id="' + f.id + '">标记确认</button>' +
+              '<button class="btn btn-ghost btn-sm ignore" type="button" data-id="' + f.id + '">忽略</button></div>'
+            : '<span class="cell-sub">—</span>';
+          return "<tr>" +
+            '<td class="cell-no">FB-' + Number(f.id.slice(1)) + "</td>" +
+            "<td>" + App.esc(f.studentName) + "</td>" +
+            '<td><div class="cell-title admin-rf-q" title="' + App.esc(f.question || "—") + '">' + App.esc(f.question || "—") + "</div></td>" +
+            "<td>" + App.fbTag(f.type) + "</td>" +
+            '<td><div class="cell-sub">' + App.esc(f.comment || "—") + "</div></td>" +
+            "<td>" + reviewCell + "</td>" +
+            "<td>" + App.esc(f.createdAt) + "</td>" +
+            "<td>" + opCell + "</td>" +
+            "</tr>";
+        }).join("");
+      }
+
+      fbBody.addEventListener("click", function (e) {
+        var c = e.target.closest("button.confirm");
+        if (c) return reviewFb(c, c.dataset.id, "confirmed", "已标记确认");
+        var ig = e.target.closest("button.ignore");
+        if (ig) return reviewFb(ig, ig.dataset.id, "ignored", "已忽略该反馈");
+      });
+
+      function reviewFb(btn, id, result, msg) {
+        var restore = setBtnLoading(btn, "提交中…");
+        API.reviewFeedback({ feedbackId: id, result: result })
+          .then(function () {
+            App.showToast(msg, "success");
+            loadFb();
+          })
+          .catch(function (err) {
+            restore();
+            App.showToast(err.message || "操作失败", "error");
+          });
+      }
+
+      /* ================= 初始化 ================= */
+      loadRecords();
+    })();
+  </script>
+</body>
+</html>

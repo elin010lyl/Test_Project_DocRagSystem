@@ -1,0 +1,388 @@
+﻿[
+    {
+        "step":  "upload stack.md",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  {
+                     "id":  1,
+                     "title":  "第3章 栈与队列",
+                     "fileName":  "stack.md",
+                     "fileFormat":  "md",
+                     "fileSize":  2081,
+                     "uploaderId":  1,
+                     "uploaderName":  "演示教师",
+                     "status":  "draft",
+                     "deleted":  null,
+                     "rejectReason":  null,
+                     "failReason":  null,
+                     "excerpt":  null,
+                     "createdAt":  null,
+                     "submittedAt":  null,
+                     "publishedAt":  null
+                 }
+    },
+    {
+        "step":  "submit stack.md (id=1)",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "upload graph.md",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  {
+                     "id":  2,
+                     "title":  "第4章 图与遍历",
+                     "fileName":  "graph.md",
+                     "fileFormat":  "md",
+                     "fileSize":  1701,
+                     "uploaderId":  1,
+                     "uploaderName":  "演示教师",
+                     "status":  "draft",
+                     "deleted":  null,
+                     "rejectReason":  null,
+                     "failReason":  null,
+                     "excerpt":  null,
+                     "createdAt":  null,
+                     "submittedAt":  null,
+                     "publishedAt":  null
+                 }
+    },
+    {
+        "step":  "submit graph.md (id=2)",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "upload sort.docx",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  {
+                     "id":  3,
+                     "title":  "第5章 排序算法",
+                     "fileName":  "sort.docx",
+                     "fileFormat":  "docx",
+                     "fileSize":  1684,
+                     "uploaderId":  1,
+                     "uploaderName":  "演示教师",
+                     "status":  "draft",
+                     "deleted":  null,
+                     "rejectReason":  null,
+                     "failReason":  null,
+                     "excerpt":  null,
+                     "createdAt":  null,
+                     "submittedAt":  null,
+                     "publishedAt":  null
+                 }
+    },
+    {
+        "step":  "submit sort.docx (id=3)",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "upload search.pptx",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  {
+                     "id":  4,
+                     "title":  "第6章 查找算法",
+                     "fileName":  "search.pptx",
+                     "fileFormat":  "pptx",
+                     "fileSize":  30431,
+                     "uploaderId":  1,
+                     "uploaderName":  "演示教师",
+                     "status":  "draft",
+                     "deleted":  null,
+                     "rejectReason":  null,
+                     "failReason":  null,
+                     "excerpt":  null,
+                     "createdAt":  null,
+                     "submittedAt":  null,
+                     "publishedAt":  null
+                 }
+    },
+    {
+        "step":  "submit search.pptx (id=4)",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "upload draft.md (no submit)",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  {
+                     "id":  5,
+                     "title":  "第9章 区块链讲义",
+                     "fileName":  "draft.md",
+                     "fileFormat":  "md",
+                     "fileSize":  297,
+                     "uploaderId":  1,
+                     "uploaderName":  "演示教师",
+                     "status":  "draft",
+                     "deleted":  null,
+                     "rejectReason":  null,
+                     "failReason":  null,
+                     "excerpt":  null,
+                     "createdAt":  null,
+                     "submittedAt":  null,
+                     "publishedAt":  null
+                 }
+    },
+    {
+        "step":  "approve stack.md (id=1)",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "approve search.pptx (id=4)",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "approve graph.md (id=2)",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "approve sort.docx (id=3)",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "async parse -\u003e published (4 docs)",
+        "pass":  true,
+        "detail":  "published count check",
+        "data":  null
+    },
+    {
+        "step":  "ask Q1 [normal]",
+        "pass":  true,
+        "detail":  "type=normal ms=2844 srcs=5",
+        "data":  {
+                     "question":  "栈的核心特性是什么？",
+                     "expected":  "normal",
+                     "answerType":  "normal",
+                     "elapsedMs":  2844,
+                     "recordId":  4,
+                     "sources":  [
+                                     {
+                                         "docTitle":  "第3章 栈与队列",
+                                         "location":  "3.1 栈的定义与特性",
+                                         "seq":  1
+                                     },
+                                     {
+                                         "docTitle":  "第3章 栈与队列",
+                                         "location":  "3.5 栈与队列的典型应用",
+                                         "seq":  2
+                                     },
+                                     {
+                                         "docTitle":  "第3章 栈与队列",
+                                         "location":  "3.1 栈的定义与特性",
+                                         "seq":  3
+                                     },
+                                     {
+                                         "docTitle":  "第3章 栈与队列",
+                                         "location":  "3.2 栈的顺序存储与链式存储",
+                                         "seq":  4
+                                     },
+                                     {
+                                         "docTitle":  "第3章 栈与队列",
+                                         "location":  "3.2 栈的顺序存储与链式存储",
+                                         "seq":  5
+                                     }
+                                 ],
+                     "answerPreview":  "栈的核心特性是后进先出（LIFO，Last In First Out）。最后入栈的元素最先被弹出。允许插入和删除的一端称为栈顶（top），另一端称为栈底（bottom） [3]。"
+                 }
+    },
+    {
+        "step":  "ask Q2 [normal]",
+        "pass":  true,
+        "detail":  "type=normal ms=8453 srcs=5",
+        "data":  {
+                     "question":  "冒泡排序的时间复杂度是多少？",
+                     "expected":  "normal",
+                     "answerType":  "normal",
+                     "elapsedMs":  8453,
+                     "recordId":  5,
+                     "sources":  [
+                                     {
+                                         "docTitle":  "第5章 排序算法",
+                                         "location":  "5.1 冒泡排序",
+                                         "seq":  1
+                                     },
+                                     {
+                                         "docTitle":  "第5章 排序算法",
+                                         "location":  "5.2 快速排序",
+                                         "seq":  2
+                                     },
+                                     {
+                                         "docTitle":  "第3章 栈与队列",
+                                         "location":  "3.2 栈的顺序存储与链式存储",
+                                         "seq":  3
+                                     },
+                                     {
+                                         "docTitle":  "第5章 排序算法",
+                                         "location":  "5.3 归并排序",
+                                         "seq":  4
+                                     },
+                                     {
+                                         "docTitle":  "第6章 查找算法",
+                                         "location":  "第3页·6.2 二叉排序树",
+                                         "seq":  5
+                                     }
+                                 ],
+                     "answerPreview":  "冒泡排序的时间复杂度为 O(n 的平方)。这是因为冒泡排序需要重复走访待排序序列，依次比较相邻两个元素，若逆序则交换，每一趟将当前未排序部分的最大值沉到末尾。在最坏的情况下，即序列完全逆序时，冒泡排序需要比较和交换的次数达到最大，时间复杂度"
+                 }
+    },
+    {
+        "step":  "ask Q3 [normal]",
+        "pass":  true,
+        "detail":  "type=normal ms=3982 srcs=5",
+        "data":  {
+                     "question":  "什么是深度优先遍历？",
+                     "expected":  "normal",
+                     "answerType":  "normal",
+                     "elapsedMs":  3982,
+                     "recordId":  6,
+                     "sources":  [
+                                     {
+                                         "docTitle":  "第4章 图与遍历",
+                                         "location":  "4.2 深度优先遍历",
+                                         "seq":  1
+                                     },
+                                     {
+                                         "docTitle":  "第4章 图与遍历",
+                                         "location":  "4.3 广度优先遍历",
+                                         "seq":  2
+                                     },
+                                     {
+                                         "docTitle":  "第4章 图与遍历",
+                                         "location":  "4.2 深度优先遍历",
+                                         "seq":  3
+                                     },
+                                     {
+                                         "docTitle":  "第4章 图与遍历",
+                                         "location":  "4.4 图遍历的时间复杂度",
+                                         "seq":  4
+                                     },
+                                     {
+                                         "docTitle":  "第3章 栈与队列",
+                                         "location":  "3.5 栈与队列的典型应用",
+                                         "seq":  5
+                                     }
+                                 ],
+                     "answerPreview":  "深度优先遍历（DFS，Depth First Search）是一种遍历或搜索树或图的算法。它从起始顶点出发，访问相邻未访问顶点并不断深入，直到无路可走再回溯。DFS 可以借助栈或递归实现。基本步骤包括：访问顶点并标记已访问，检查每个未访问邻"
+                 }
+    },
+    {
+        "step":  "ask Q4 [normal]",
+        "pass":  true,
+        "detail":  "type=normal ms=4296 srcs=5",
+        "data":  {
+                     "question":  "二分查找的时间复杂度是多少？",
+                     "expected":  "normal",
+                     "answerType":  "normal",
+                     "elapsedMs":  4296,
+                     "recordId":  7,
+                     "sources":  [
+                                     {
+                                         "docTitle":  "第6章 查找算法",
+                                         "location":  "第2页·6.1 顺序查找与二分查找",
+                                         "seq":  1
+                                     },
+                                     {
+                                         "docTitle":  "第5章 排序算法",
+                                         "location":  "5.2 快速排序",
+                                         "seq":  2
+                                     },
+                                     {
+                                         "docTitle":  "第6章 查找算法",
+                                         "location":  "第3页·6.2 二叉排序树",
+                                         "seq":  3
+                                     },
+                                     {
+                                         "docTitle":  "第5章 排序算法",
+                                         "location":  "5.3 归并排序",
+                                         "seq":  4
+                                     },
+                                     {
+                                         "docTitle":  "第5章 排序算法",
+                                         "location":  "5.1 冒泡排序",
+                                         "seq":  5
+                                     }
+                                 ],
+                     "answerPreview":  "二分查找的时间复杂度是 O(log n)。\n\n根据资料片段【1】中的描述，二分查找要求表有序，每次将查找区间缩小一半，因此其时间复杂度为 O(log n)。"
+                 }
+    },
+    {
+        "step":  "ask Q5 [no_evidence]",
+        "pass":  true,
+        "detail":  "type=no_evidence ms=241 srcs=0",
+        "data":  {
+                     "question":  "哈夫曼编码怎么构造？",
+                     "expected":  "no_evidence",
+                     "answerType":  "no_evidence",
+                     "elapsedMs":  241,
+                     "recordId":  8,
+                     "sources":  [
+
+                                 ],
+                     "answerPreview":  "知识库中没有找到与该问题相关的课程资料，请换个问法，或确认相关资料已提交并审核发布"
+                 }
+    },
+    {
+        "step":  "ask Q6 [no_evidence]",
+        "pass":  true,
+        "detail":  "type=no_evidence ms=260 srcs=0",
+        "data":  {
+                     "question":  "区块链的共识机制是什么？",
+                     "expected":  "no_evidence",
+                     "answerType":  "no_evidence",
+                     "elapsedMs":  260,
+                     "recordId":  9,
+                     "sources":  [
+
+                                 ],
+                     "answerPreview":  "知识库中没有找到与该问题相关的课程资料，请换个问法，或确认相关资料已提交并审核发布"
+                 }
+    },
+    {
+        "step":  "offline sort.docx",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "BR-doc-01: offline doc not recalled",
+        "pass":  true,
+        "detail":  "type=normal",
+        "data":  null
+    },
+    {
+        "step":  "republish sort.docx",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "republish -\u003e published again",
+        "pass":  true,
+        "detail":  "",
+        "data":  null
+    },
+    {
+        "step":  "republished doc recalled again",
+        "pass":  true,
+        "detail":  "type=normal",
+        "data":  null
+    }
+]

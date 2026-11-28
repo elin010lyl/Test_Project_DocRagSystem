@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全部文档 · 课程知识库问答系统</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .admin-docs-remark{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .admin-docs-target{font-size:12px;color:var(--text-faint);margin-top:6px}
+  .admin-docs-loading .spinner{border-color:var(--border-strong);border-top-color:var(--text-sub)}
+</style>
+</head>
+<body data-page="admin-docs" data-role="admin">
+  <aside class="app-nav">
+    <div class="nav-brand">
+      <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+      <div class="brand-text"><strong>课程知识库</strong><span>有依据 · 可核实</span></div>
+    </div>
+    <div class="nav-role">管理员通道</div>
+    <nav class="nav-list">
+      <a class="nav-item" data-nav="admin-review" href="admin-review.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>文档审核</span></a>
+      <a class="nav-item active" data-nav="admin-docs" href="admin-docs.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span>全部文档</span></a>
+      <a class="nav-item" data-nav="admin-records-feedback" href="admin-records-feedback.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg><span>记录与反馈</span></a>
+    </nav>
+    <div class="nav-foot">
+      <div class="nav-user"><span class="avatar" id="navAvatar"></span>
+        <div class="nav-user-meta"><strong id="navUserName"></strong><span id="navRoleName"></span></div></div>
+      <button class="btn btn-ghost btn-sm nav-logout" id="logoutBtn" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>退出登录</span></button>
+    </div>
+  </aside>
+
+  <main class="app-content">
+    <div class="page-header reveal">
+      <div>
+        <h1>全部文档</h1>
+        <p class="page-sub">管理全部文档：下架 / 重新上架 / 重试解析 / 逻辑删除</p>
+      </div>
+    </div>
+
+    <div class="alert alert-info reveal d1">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <div>只有“已发布”文档可被检索召回；下架 / 删除立即不可召回，历史问答记录与审计记录保留；解析中 / 解析失败的文档不提供检索。</div>
+    </div>
+
+    <div class="filter-bar reveal d1" id="statusBar">
+      <button class="chip active" type="button" data-status="all">全部</button>
+      <button class="chip" type="button" data-status="draft">草稿</button>
+      <button class="chip" type="button" data-status="pending">待审核</button>
+      <button class="chip" type="button" data-status="parsing">解析中</button>
+      <button class="chip" type="button" data-status="published">已发布</button>
+      <button class="chip" type="button" data-status="rejected">已驳回</button>
+      <button class="chip" type="button" data-status="parse_failed">解析失败</button>
+      <button class="chip" type="button" data-status="offline">已下架</button>
+      <button class="chip" type="button" data-status="deleted">已删除</button>
+    </div>
+
+    <div class="table-wrap reveal d2">
+      <table class="table">
+        <thead>
+          <tr><th>编号</th><th>文档</th><th>上传人</th><th>状态</th><th>状态说明</th><th>最近操作</th><th>操作</th></tr>
+        </thead>
+        <tbody id="docBody">
+          <tr><td colspan="7" style="text-align:center;padding:36px"><span class="spinner"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- 逻辑删除确认弹窗 -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>逻辑删除确认</h3>
+        <button class="modal-close" type="button" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <p>确认删除该文档？删除后不再被检索召回，历史问答记录与审计记录将保留。</p>
+        <div class="cell-sub admin-docs-target" id="delTitle"></div>
+        <p class="field-error" id="delErr"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="delCancel" type="button">取消</button>
+        <button class="btn btn-danger" id="delConfirm" type="button">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="mock.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var App = window.App, API = window.API;
+      App.requireAuth("admin");
+      var tbody = document.getElementById("docBody");
+      var cur = "all";
+      var allDocs = [];
+      var delId = null;
+      var delConfirm = document.getElementById("delConfirm");
+      var LOADING_ROW = '<tr><td colspan="7" style="text-align:center;padding:36px"><span class="spinner"></span></td></tr>';
+
+      function showErr(id, msg) { var el = document.getElementById(id); el.textContent = msg; el.classList.add("show"); }
+      function hideErr(id) { var el = document.getElementById(id); el.textContent = ""; el.classList.remove("show"); }
+      function setBtnLoading(btn, text) {
+        btn.classList.add("admin-docs-loading");
+        var old = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span><span>' + text + "</span>";
+        return function () { btn.disabled = false; btn.classList.remove("admin-docs-loading"); btn.innerHTML = old; };
+      }
+
+      /* ---------- 渲染 ---------- */
+      function remarkHtml(d) {
+        if (d.deleted) return '<div class="cell-sub admin-docs-remark" title="已逻辑删除">已逻辑删除</div>';
+        var text;
+        switch (d.status) {
+          case "rejected": text = "驳回：" + (d.rejectReason || "—"); break;
+          case "parse_failed": text = "失败：" + (d.failReason || "—"); break;
+          case "parsing": return '<div class="cell-sub admin-docs-remark"><span class="spinner"></span> 解析中</div>';
+          case "offline": text = "已下架，不可检索"; break;
+          case "draft": text = "未提交"; break;
+          case "pending": text = "等待审核"; break;
+          case "published": text = "可被检索召回"; break;
+          default: text = "—";
+        }
+        return '<div class="cell-sub admin-docs-remark" title="' + App.esc(text) + '">' + App.esc(text) + "</div>";
+      }
+
+      function lastActionHtml(d) {
+        if (!d.lastAction) return '<div class="cell-sub">—</div>';
+        return '<div class="cell-sub">' + App.esc(d.lastAction.action) + " · " + App.esc(App.userName(d.lastAction.by)) + " · " + App.esc(d.lastAction.at) + "</div>";
+      }
+
+      function actionsHtml(d) {
+        if (d.deleted) return '<span class="cell-sub">—</span>';
+        var del = '<button class="btn btn-ghost btn-sm del" type="button" data-id="' + d.id + '">' + App.icon("trash-2") + "<span>删除</span></button>";
+        if (d.status === "published") {
+          return '<div class="actions-cell"><button class="btn btn-danger-ghost btn-sm offline" type="button" data-id="' + d.id + '">' + App.icon("archive") + "<span>下架</span></button>" + del + "</div>";
+        }
+        if (d.status === "offline") {
+          return '<div class="actions-cell"><button class="btn btn-secondary btn-sm repub" type="button" data-id="' + d.id + '">' + App.icon("undo-2") + "<span>重新上架</span></button>" + del + "</div>";
+        }
+        if (d.status === "parse_failed") {
+          return '<div class="actions-cell"><button class="btn btn-secondary btn-sm retry" type="button" data-id="' + d.id + '">' + App.icon("rotate-cw") + "<span>重试解析</span></button>" + del + "</div>";
+        }
+        return '<div class="actions-cell">' + del + "</div>";
+      }
+
+      function rowHtml(d) {
+        return "<tr" + (d.deleted ? ' class="row-deleted"' : "") + ">" +
+          '<td class="cell-no">' + App.docNo(d.id) + "</td>" +
+          '<td><div class="cell-title">' + App.esc(d.title) + '</div><div class="cell-sub">' + App.esc(d.fileName) + " · " + App.esc(d.format) + " · " + App.esc(d.sizeMB) + "MB</div></td>" +
+          "<td>" + App.esc(d.uploaderName) + "</td>" +
+          "<td>" + App.statusTag(d.status) + "</td>" +
+          "<td>" + remarkHtml(d) + "</td>" +
+          "<td>" + lastActionHtml(d) + "</td>" +
+          "<td>" + actionsHtml(d) + "</td>" +
+          "</tr>";
+      }
+
+      function render() {
+        var list = allDocs.filter(function (d) {
+          if (cur === "all") return true;
+          if (cur === "deleted") return d.deleted === true;
+          return d.status === cur && !d.deleted;
+        });
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state">' + App.icon("database") + "<p>暂无符合条件的文档</p></div></td></tr>";
+          return;
+        }
+        tbody.innerHTML = list.map(rowHtml).join("");
+      }
+
+      function load() {
+        tbody.innerHTML = LOADING_ROW;
+        API.fetchAllDocuments().then(function (docs) { allDocs = docs; render(); });
+      }
+
+      /* ---------- 状态筛选 ---------- */
+      var chips = Array.prototype.slice.call(document.querySelectorAll("#statusBar .chip"));
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          chips.forEach(function (c) { c.classList.remove("active"); });
+          chip.classList.add("active");
+          cur = chip.dataset.status;
+          render();
+        });
+      });
+
+      /* ---------- 行内操作 ---------- */
+      tbody.addEventListener("click", function (e) {
+        var b;
+        if ((b = e.target.closest("button.offline"))) return docAction(b, b.dataset.id, "offlineDocument", "已下架，该文档立即不可被检索");
+        if ((b = e.target.closest("button.repub"))) return docAction(b, b.dataset.id, "republishDocument", "已重新上架，解析中；解析成功后自动恢复发布");
+        if ((b = e.target.closest("button.retry"))) return docAction(b, b.dataset.id, "retryParse", "已重试解析");
+        if ((b = e.target.closest("button.del"))) return openDelete(b.dataset.id);
+      });
+
+      function docAction(btn, id, apiName, msg) {
+        var restore = setBtnLoading(btn, "处理中…");
+        API[apiName](id)
+          .then(function () {
+            App.showToast(msg, "success");
+            load();
+          })
+          .catch(function (err) {
+            restore();
+            App.showToast(err.message || "操作失败", "error");
+          });
+      }
+
+      /* ---------- 逻辑删除 ---------- */
+      function openDelete(id) {
+        var doc = allDocs.find(function (d) { return d.id === id; });
+        delId = id;
+        document.getElementById("delTitle").textContent = doc ? doc.title : "";
+        hideErr("delErr");
+        App.openModal("deleteModal");
+      }
+      document.getElementById("delCancel").addEventListener("click", function () { App.closeModal("deleteModal"); });
+      document.querySelector("#deleteModal .modal-close").addEventListener("click", function () { App.closeModal("deleteModal"); });
+      delConfirm.addEventListener("click", function () {
+        hideErr("delErr");
+        var restore = setBtnLoading(delConfirm, "删除中…");
+        API.deleteDocument(delId)
+          .then(function () {
+            App.showToast("已逻辑删除", "success");
+            App.closeModal("deleteModal");
+            load();
+          })
+          .catch(function (err) {
+            showErr("delErr", err.message || "删除失败");
+            App.showToast(err.message || "删除失败", "error");
+          })
+          .finally(restore);
+      });
+
+      /* ---------- 解析完成（3.2 秒后由 API 层派发） ---------- */
+      document.addEventListener("doc-updated", function () {
+        load();
+        App.showToast("解析完成：文档已发布，可被检索召回", "success");
+      });
+
+      load();
+    })();
+  </script>
+</body>
+</html>

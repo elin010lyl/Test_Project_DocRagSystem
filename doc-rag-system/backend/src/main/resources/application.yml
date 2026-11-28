@@ -1,0 +1,54 @@
+﻿# 课程知识库问答系统 · 后端配置（对应《系统设计说明书》第 8 章部署结构）
+server:
+  port: 8080
+
+spring:
+  application:
+    name: doc-rag-system
+  # 导入本地密钥配置（application-local.yml 已被 .gitignore 忽略，不进 Git；
+  # 文件不存在时 optional 保证他人克隆后可直接启动，密钥走环境变量 GLM_API_KEY）
+  config:
+    import: optional:classpath:application-local.yml
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 本机 MySQL 8，库 doc_rag_system（7 张表已执行，见 doc_rag_system.sql）
+    url: jdbc:mysql://localhost:3307/doc_rag_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: "123456"
+  servlet:
+    multipart:
+      # 单份文档 ≤ 20MB（BR-文档-09），预留余量
+      max-file-size: 21MB
+      max-request-size: 25MB
+  session:
+    timeout: 60m
+
+mybatis:
+  configuration:
+    # 数据库下划线字段 → Java 驼峰属性（created_at → createdAt）
+    map-underscore-to-camel-case: true
+  # M1 后续里程碑需要 XML SQL 时再配置；当前注解 SQL 足够
+
+logging:
+  level:
+    root: INFO
+    cn.xxx.doc_rag_system: DEBUG
+
+app:
+  # 原始文档存储目录（M2 上传，M4 解析读取）；相对路径基于后端启动工作目录
+  upload-dir: ./uploads
+  rag:
+    # M4 选型 Q-02（2026-10-25 已确认）：智谱 GLM（OpenAI 兼容接口）
+    # API Key 不进 Git（8.2）：优先环境变量 GLM_API_KEY，也可直接填写下方 api-key
+    api-key: ${GLM_API_KEY:}
+    chat-url: https://open.bigmodel.cn/api/paas/v4/chat/completions
+    embedding-url: https://open.bigmodel.cn/api/paas/v4/embeddings
+    chat-model: glm-4-flash
+    embedding-model: embedding-3
+    embedding-dimensions: 1024
+    top-k: 5
+    score-threshold: 0.58
+    timeout-seconds: 30
+    max-tokens: 1024
+    # 向量索引落盘目录（8.1 图-6：重启重建内存索引）
+    vector-store-dir: ./vector-store

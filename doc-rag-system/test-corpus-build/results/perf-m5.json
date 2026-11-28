@@ -1,0 +1,56 @@
+﻿[
+    {
+        "op":  "login teacher1",
+        "elapsedMs":  119,
+        "limitMs":  3000,
+        "pass":  true
+    },
+    {
+        "op":  "login admin1",
+        "elapsedMs":  71,
+        "limitMs":  3000,
+        "pass":  true
+    },
+    {
+        "op":  "login student1",
+        "elapsedMs":  70,
+        "limitMs":  3000,
+        "pass":  true
+    },
+    {
+        "op":  "teacher upload doc",
+        "elapsedMs":  78,
+        "limitMs":  3000,
+        "pass":  true
+    },
+    {
+        "op":  "teacher submit for review",
+        "elapsedMs":  19,
+        "limitMs":  3000,
+        "pass":  true
+    },
+    {
+        "op":  "admin approve doc",
+        "elapsedMs":  12,
+        "limitMs":  3000,
+        "pass":  true
+    },
+    {
+        "op":  "qa ask (RAG full chain)",
+        "elapsedMs":  4756,
+        "limitMs":  15000,
+        "pass":  true
+    },
+    {
+        "op":  "student submit feedback",
+        "elapsedMs":  11,
+        "limitMs":  3000,
+        "pass":  true
+    },
+    {
+        "op":  "admin review feedback",
+        "elapsedMs":  11,
+        "limitMs":  3000,
+        "pass":  true
+    }
+]

@@ -1,0 +1,62 @@
+﻿[
+    {
+        "question":  "栈的核心特性是什么？",
+        "answerType":  "normal",
+        "elapsedMs":  10120,
+        "sourceCount":  5,
+        "sources":  "第3章 栈与队列路3.1 栈的定义与特性; 第3章 栈与队列路3.1 栈的定义与特性; 第3章 栈与队列路3.1 栈的定义与特性; 第3章 栈与队列路3.1 栈的定义与特性; 第3章 栈与队列路3.5 栈与队列的典型应用",
+        "answerPreview":  "栈的核心特性是后进先出（LIFO）的操作原则。具体来说，栈的基本操作包括：入栈（push）将元素压入栈顶；出栈（pop）将栈顶元素弹出；取栈顶元素（peek）只",
+        "recordId":  15,
+        "recordSaved":  true
+    },
+    {
+        "question":  "冒泡排序的时间复杂度是多少？",
+        "answerType":  "normal",
+        "elapsedMs":  2538,
+        "sourceCount":  5,
+        "sources":  "第5章 排序算法路5.1 冒泡排序; 第5章 排序算法路5.2 快速排序; 第3章 栈与队列路3.2 栈的顺序存储与链式存储; 第3章 栈与队列路3.2 栈的顺序存储与链式存储; 第3章 栈与队列路3.2 栈的顺序存储与链式存储",
+        "answerPreview":  "冒泡排序的时间复杂度为 O(n 的平方)。[1]",
+        "recordId":  16,
+        "recordSaved":  true
+    },
+    {
+        "question":  "什么是深度优先遍历？",
+        "answerType":  "normal",
+        "elapsedMs":  3068,
+        "sourceCount":  5,
+        "sources":  "第4章 图与遍历路4.2 深度优先遍历; 第4章 图与遍历路4.2 深度优先遍历; 第4章 图与遍历路4.2 深度优先遍历; 第4章 图与遍历路4.3 广度优先遍历; 第4章 图与遍历路4.3 广度优先遍历",
+        "answerPreview":  "深度优先遍历（DFS，Depth First Search）是一种遍历或搜索树或图的算法。它从起始顶点出发，访问相邻未访问顶点并不断深入，直到无路可走再回溯。D",
+        "recordId":  17,
+        "recordSaved":  true
+    },
+    {
+        "question":  "二分查找的时间复杂度是多少？",
+        "answerType":  "normal",
+        "elapsedMs":  3161,
+        "sourceCount":  5,
+        "sources":  "第6章 查找算法路第2页·6.1 顺序查找与二分查找; 第5章 排序算法路5.2 快速排序; 第6章 查找算法路第3页·6.2 二叉排序树; 第5章 排序算法路5.3 归并排序; 第5章 排序算法路5.1 冒泡排序",
+        "answerPreview":  "二分查找的时间复杂度是 O(log n)。\n\n根据资料片段【1】中的描述，二分查找要求表有序，每次将查找区间缩小一半，因此其时间复杂度为 O(log n)。",
+        "recordId":  18,
+        "recordSaved":  true
+    },
+    {
+        "question":  "哈夫曼编码怎么构造？",
+        "answerType":  "no_evidence",
+        "elapsedMs":  233,
+        "sourceCount":  0,
+        "sources":  "",
+        "answerPreview":  "知识库中没有找到与该问题相关的课程资料，请换个问法，或确认相关资料已提交并审核发布",
+        "recordId":  19,
+        "recordSaved":  true
+    },
+    {
+        "question":  "区块链的共识机制是什么？",
+        "answerType":  "no_evidence",
+        "elapsedMs":  168,
+        "sourceCount":  0,
+        "sources":  "",
+        "answerPreview":  "知识库中没有找到与该问题相关的课程资料，请换个问法，或确认相关资料已提交并审核发布",
+        "recordId":  20,
+        "recordSaved":  true
+    }
+]

@@ -1,0 +1,100 @@
+代码修改说明（供开发参考，仅建议，不直接改代码）
+项目：课程知识库问答系统 doc-rag-system
+日期：2026-11-28
+依据：《05_缺陷报告_禅道格式.md》BUG-001 ~ BUG-004
+
+================================================================
+BUG-001 畸形 JSON 请求体统一返回 500/S0002（应为 4xx 客户端错误）
+================================================================
+涉及文件与位置：
+  backend/src/main/java/cn/xxx/doc_rag_system/config/GlobalExceptionHandler.java
+  第 45~50 行（兜底 @ExceptionHandler(Exception.class)）
+
+问题原因：
+  请求体 JSON 语法错误时 Spring 抛出 HttpMessageNotReadableException，
+  该异常未被单独捕获，落入 Exception.class 兜底处理器，
+  按服务器内部错误返回 HTTP 500 + S0002，错误码误导排查方向。
+
+建议修复思路（伪代码）：
+  @ExceptionHandler(HttpMessageNotReadableException.class)
+  ResponseEntity<Result<Void>> handleNotReadable(...) {
+      return 400 + Result.fail(ErrorCode.PARAM_INVALID, "请求体格式错误，请检查 JSON 格式");
+  }
+  说明：映射到已有错误码 A0300（400）即可，无需新增错误码。
+
+================================================================
+BUG-002 路径参数为非数字时返回 500/S0002（同 BUG-001 根源）
+================================================================
+涉及文件与位置：
+  backend/src/main/java/cn/xxx/doc_rag_system/config/GlobalExceptionHandler.java
+  第 45~50 行（同一兜底处理器）
+  受影响入口：DocumentController/ReviewController/FeedbackController
+  中所有 @PathVariable Long id 接口
+
+问题原因：
+  路径变量传非数字（如 "None"、"abc"）时 Spring 抛出
+  MethodArgumentTypeMismatchException，同样未单独捕获，
+  返回 HTTP 500 + S0002。
+
+建议修复思路（伪代码）：
+  @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+  ResponseEntity<Result<Void>> handleTypeMismatch(...) {
+      return 400 + Result.fail(ErrorCode.PARAM_INVALID, "路径参数格式不正确");
+  }
+  说明：可与 BUG-001 一并提交，均在 GlobalExceptionHandler 中新增两个处理器。
+
+================================================================
+BUG-003 注册密码超过 72 字符触发 BCrypt 异常返回 500/S0002
+================================================================
+涉及文件与位置：
+  backend/src/main/java/cn/xxx/doc_rag_system/service/AuthService.java
+  第 30~49 行（register 方法）：
+    - 第 35~37 行：仅校验最小长度 < 6，无最大长度校验；
+    - 第 43 行：passwordEncoder.encode(req.getPassword()) 在密码超过
+      72 字节时抛 IllegalArgumentException（BCrypt 有效字节上限 72），
+      异常未捕获，经兜底处理器返回 500。
+
+问题原因：
+  ① 功能逻辑-校验缺失：密码无最大长度限制；
+  ② 代码错误-异常未捕获：encode 抛出的 IllegalArgumentException 未处理。
+
+建议修复思路（伪代码）：
+  // 1. 前置校验（与最小长度对称）
+  if (req.getPassword() == null || req.getPassword().length() < 6
+          || req.getPassword().length() > 64) {
+      throw new BizException(PARAM_INVALID, "密码长度需在 6~64 位之间");
+  }
+  // 2. 兜底：encode 包裹 try/catch，防止其他编码异常 500
+  try { user.setPassword(passwordEncoder.encode(req.getPassword())); }
+  catch (IllegalArgumentException e) { throw new BizException(PARAM_INVALID, "密码格式不合法"); }
+  说明：最大长度取 64 字符（< 72 字节）可同时规避 BCrypt 截断问题；
+  若产品要求支持更长密码，需改用 SCrypt/Argon2 等无 72 字节限制的算法，
+  建议与产品确认后决策。
+
+================================================================
+BUG-004 问答记录 from > to 时静默返回空列表无提示
+================================================================
+涉及文件与位置：
+  backend/src/main/java/cn/xxx/doc_rag_system/controller/RecordController.java
+  第 62~71 行（parseDate 方法）及 API-16/API-17 两个查询入口
+
+问题原因：
+  parseDate 仅校验日期格式，未校验时间区间合法性；
+  from 晚于 to 时 SQL 区间条件恒不命中，接口静默返回空列表（HTTP 200），
+  用户可能误以为没有记录。
+
+建议修复思路（伪代码）：
+  // 在 Controller 组装查询参数处（或 QaService.myRecords/allRecords 入口）：
+  if (from != null && to != null && from.isAfter(to)) {
+      throw new BizException(ErrorCode.PARAM_INVALID,
+              "起始日期 from 不能晚于结束日期 to");
+  }
+  说明：返回 400 + A0300；前端日期选择组件亦可同步限制（二选一或双保险）。
+
+================================================================
+修复优先级建议
+================================================================
+1. BUG-001 / BUG-002（同一文件，一次提交解决，改动小收益大）；
+2. BUG-003（补最大长度校验 + 异常兜底）；
+3. BUG-004（提示优化）。
+修复完成后回归范围：DR-066、DR-035、DR-006、DR-070 四条用例 + 冒烟主链路。

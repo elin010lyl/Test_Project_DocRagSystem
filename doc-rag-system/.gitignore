@@ -1,0 +1,23 @@
+# ===== Java / Maven =====
+backend/target/
+*.class
+
+# ===== Node / 前端 =====
+frontend/node_modules/
+frontend/dist/
+
+# ===== 本地运行产物（不进 Git）=====
+# M4 上传文档存储与向量索引落盘（含个人语料，且重启可重建）
+backend/uploads/
+backend/vector-store/
+uploads/
+vector-store/
+
+# ===== 密钥配置（8.2：密钥不进 Git）=====
+# application.yml 只保留 ${GLM_API_KEY:} 占位；若改为本地明文配置，请用下面这个文件并保持忽略
+backend/src/main/resources/application-local.yml
+
+# ===== IDE =====
+.idea/
+*.iml
+.vscode/

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的文档 · 课程知识库问答系统</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .teacher-docs-mt{margin-top:16px}
+  .teacher-docs-reason{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .teacher-docs-loading{text-align:center;padding:36px 0;color:var(--text-faint)}
+</style>
+</head>
+<body data-page="teacher-docs" data-role="teacher">
+  <aside class="app-nav">
+    <div class="nav-brand">
+      <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+      <div class="brand-text"><strong>课程知识库</strong><span>有依据 · 可核实</span></div>
+    </div>
+    <div class="nav-role">教师通道</div>
+    <nav class="nav-list">
+      <a class="nav-item active" data-nav="teacher-docs" href="teacher-docs.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg><span>我的文档</span></a>
+      <a class="nav-item" data-nav="teacher-records" href="teacher-records.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>问答与反馈</span></a>
+    </nav>
+    <div class="nav-foot">
+      <div class="nav-user"><span class="avatar" id="navAvatar"></span>
+        <div class="nav-user-meta"><strong id="navUserName"></strong><span id="navRoleName"></span></div></div>
+      <button class="btn btn-ghost btn-sm nav-logout" id="logoutBtn" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>退出登录</span></button>
+    </div>
+  </aside>
+
+  <main class="app-content">
+    <div class="page-header reveal">
+      <div>
+        <h1>我的文档</h1>
+        <p class="page-sub">上传课程资料并提交审核，审核通过后成为学生问答依据</p>
+      </div>
+      <button class="btn btn-primary" id="uploadBtn" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>上传文档</span></button>
+    </div>
+
+    <div class="alert alert-info reveal d1"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>只有“已发布”状态的文档可被学生提问召回；被驳回后请按驳回原因修改重传（新版本覆盖旧版本，原因保留可查）。</span></div>
+
+    <div class="filter-bar teacher-docs-mt reveal d1" id="statusBar">
+      <button class="chip active" type="button" data-status="all">全部</button>
+      <button class="chip" type="button" data-status="draft">草稿</button>
+      <button class="chip" type="button" data-status="pending">待审核</button>
+      <button class="chip" type="button" data-status="parsing">解析中</button>
+      <button class="chip" type="button" data-status="published">已发布</button>
+      <button class="chip" type="button" data-status="rejected">已驳回</button>
+      <button class="chip" type="button" data-status="parse_failed">解析失败</button>
+      <button class="chip" type="button" data-status="offline">已下架</button>
+    </div>
+
+    <div class="table-wrap reveal d2" id="docTableWrap">
+      <table class="table">
+        <thead>
+          <tr><th>编号</th><th>文档</th><th>状态</th><th>状态说明</th><th>提交时间</th><th>最近操作</th><th>操作</th></tr>
+        </thead>
+        <tbody id="docBody">
+          <tr><td colspan="7" class="teacher-docs-loading"><span class="spinner"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty-state reveal d2" id="docEmpty" hidden>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      <p>暂无符合条件的文档</p>
+    </div>
+
+    <!-- 上传文档弹窗 -->
+    <div class="modal-overlay" id="uploadModal">
+      <div class="modal">
+        <div class="modal-head">
+          <h3>上传文档</h3>
+          <button class="modal-close" type="button" data-close="uploadModal" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label class="field-label" for="upTitle">文档标题<span class="req">*</span></label>
+            <input class="input" id="upTitle" type="text" placeholder="如：数据结构 第7章 排序（讲义）">
+            <p class="field-error" id="upErrTitle"></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="upFile">课程资料文件<span class="req">*</span></label>
+            <input id="upFile" type="file" accept=".docx,.md,.pptx">
+            <p class="field-hint">首批支持 .docx/.md，补充 .pptx；.pdf 本期不支持；单份 ≤ 20MB</p>
+            <p class="field-error" id="upErrFile"></p>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-secondary" type="button" data-close="uploadModal">取消</button>
+          <button class="btn btn-primary" id="upSave" type="button">保存为草稿</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 修改重传弹窗 -->
+    <div class="modal-overlay" id="resubmitModal">
+      <div class="modal">
+        <div class="modal-head">
+          <h3>修改并重新提交</h3>
+          <button class="modal-close" type="button" data-close="resubmitModal" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-danger" id="reReasonAlert"></div>
+          <div class="field teacher-docs-mt">
+            <label class="field-label" for="reTitle">文档标题<span class="req">*</span></label>
+            <input class="input" id="reTitle" type="text">
+          </div>
+          <div class="field">
+            <label class="field-label" for="reFile">修改后的文件<span class="req">*</span></label>
+            <input id="reFile" type="file" accept=".docx,.md,.pptx">
+            <p class="field-hint">新版本将覆盖旧版本；驳回原因保留可查</p>
+            <p class="field-error" id="reErr"></p>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-secondary" type="button" data-close="resubmitModal">取消</button>
+          <button class="btn btn-primary" id="reSave" type="button">重新提交审核</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="mock.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var App = window.App, API = window.API;
+      try { App.requireAuth("teacher"); } catch (e) { return; }
+
+      var statusFilter = "all";
+      var cache = [];
+      var docBody = document.getElementById("docBody");
+
+      function showErr(id, msg) { var el = document.getElementById(id); el.textContent = msg; el.classList.add("show"); }
+      function hideErr(id) { var el = document.getElementById(id); el.textContent = ""; el.classList.remove("show"); }
+      function btnLoading(btn, text) {
+        if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span><span>' + App.esc(text) + "</span>";
+      }
+      function btnRestore(btn) {
+        if (btn.dataset.origHtml) { btn.innerHTML = btn.dataset.origHtml; btn.disabled = false; delete btn.dataset.origHtml; }
+      }
+
+      function reasonOf(d) {
+        if (d.deleted) return "已逻辑删除，不可再操作";
+        switch (d.status) {
+          case "rejected": return "驳回：" + (d.rejectReason || "—");
+          case "parse_failed": return "失败：" + (d.failReason || "—");
+          case "pending": return "等待管理员审核";
+          case "parsing": return "解析中，完成后自动发布";
+          case "draft": return "尚未提交审核";
+          case "offline": return "已被管理员下架，不可检索";
+          default: return "可被检索召回";
+        }
+      }
+
+      function rowHtml(d) {
+        var reason = reasonOf(d);
+        var reasonInner = (d.status === "parsing" && !d.deleted)
+          ? '<span class="spinner"></span> ' + App.esc(reason)
+          : App.esc(reason);
+        var actions;
+        if (d.deleted) actions = '<span class="cell-sub">已删除</span>';
+        else if (d.status === "draft") actions = '<div class="actions-cell"><button class="btn btn-primary btn-sm submit" type="button" data-id="' + d.id + '">提交审核</button></div>';
+        else if (d.status === "rejected") actions = '<div class="actions-cell"><button class="btn btn-secondary btn-sm resub" type="button" data-id="' + d.id + '">修改重传</button></div>';
+        else actions = '<span class="cell-sub">—</span>';
+        return '<tr' + (d.deleted ? ' class="row-deleted"' : "") + ">"
+          + '<td class="cell-no">' + App.docNo(d.id) + "</td>"
+          + '<td class="cell-title">' + App.esc(d.title)
+          + '<div class="cell-sub">' + App.esc(d.fileName) + " · " + App.esc(d.format.toUpperCase()) + " · " + d.sizeMB + "MB</div></td>"
+          + "<td>" + App.statusTag(d.status) + (d.deleted ? ' <span class="tag tag-deleted">已删除</span>' : "") + "</td>"
+          + '<td><div class="cell-sub teacher-docs-reason" title="' + App.esc(reason) + '">' + reasonInner + "</div></td>"
+          + "<td>" + App.esc(d.submittedAt || "—") + "</td>"
+          + "<td>" + (d.lastAction
+              ? '<div class="cell-sub">' + App.esc(d.lastAction.action) + " · " + App.esc(App.userName(d.lastAction.by)) + " · " + App.esc(d.lastAction.at) + "</div>"
+              : '<span class="cell-sub">—</span>') + "</td>"
+          + "<td>" + actions + "</td>"
+          + "</tr>";
+      }
+
+      function load() {
+        docBody.innerHTML = '<tr><td colspan="7" class="teacher-docs-loading"><span class="spinner"></span></td></tr>';
+        API.fetchMyDocuments().then(function (list) {
+          cache = list;
+          var rows = list.filter(function (d) {
+            if (statusFilter === "all") return true;
+            return !d.deleted && d.status === statusFilter;
+          });
+          var hasRows = rows.length > 0;
+          document.getElementById("docTableWrap").hidden = !hasRows;
+          document.getElementById("docEmpty").hidden = hasRows;
+          docBody.innerHTML = hasRows ? rows.map(rowHtml).join("") : "";
+        });
+      }
+
+      // 状态筛选 chips
+      document.querySelectorAll("#statusBar .chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          if (statusFilter === chip.dataset.status) return;
+          document.querySelectorAll("#statusBar .chip").forEach(function (c) { c.classList.remove("active"); });
+          chip.classList.add("active");
+          statusFilter = chip.dataset.status;
+          load();
+        });
+      });
+
+      // 提交审核 / 修改重传（事件委托）
+      docBody.addEventListener("click", function (e) {
+        var sub = e.target.closest(".submit");
+        if (sub) {
+          btnLoading(sub, "提交中…");
+          API.submitForReview(sub.dataset.id)
+            .then(function () {
+              App.showToast("已提交审核，等待管理员审核", "success");
+              load();
+            })
+            .catch(function (err) {
+              btnRestore(sub);
+              App.showToast(err.message || "提交失败", "error");
+            });
+          return;
+        }
+        var resub = e.target.closest(".resub");
+        if (resub) openResubmit(resub.dataset.id);
+      });
+
+      // 上传弹窗
+      document.getElementById("uploadBtn").addEventListener("click", function () {
+        document.getElementById("upTitle").value = "";
+        document.getElementById("upFile").value = "";
+        hideErr("upErrTitle"); hideErr("upErrFile");
+        App.openModal("uploadModal");
+      });
+
+      document.getElementById("upSave").addEventListener("click", function () {
+        hideErr("upErrTitle"); hideErr("upErrFile");
+        var title = document.getElementById("upTitle").value.trim();
+        var file = document.getElementById("upFile").files[0];
+        if (!title) { showErr("upErrTitle", "文档标题为必填项"); return; }
+        if (!file) { showErr("upErrFile", "请选择要上传的文件"); return; }
+        var btn = this;
+        btnLoading(btn, "保存中…");
+        API.uploadDocument({ title: title, fileName: file.name, sizeMB: file.size / 1048576 })
+          .then(function () {
+            App.closeModal("uploadModal");
+            App.showToast("草稿已保存，可提交审核", "success");
+            load();
+          })
+          .catch(function (err) {
+            showErr("upErrFile", err.message || "上传失败");
+          })
+          .finally(function () { btnRestore(btn); });
+      });
+
+      // 修改重传弹窗（新版本覆盖旧版本，驳回原因保留可查）
+      var resubDoc = null;
+      function openResubmit(id) {
+        resubDoc = cache.find(function (d) { return d.id === id; }) || null;
+        if (!resubDoc) return;
+        document.getElementById("reReasonAlert").innerHTML =
+          App.icon("alert-triangle") + "<span>驳回原因：" + App.esc(resubDoc.rejectReason || "—") + "</span>";
+        document.getElementById("reTitle").value = resubDoc.title;
+        document.getElementById("reFile").value = "";
+        hideErr("reErr");
+        App.openModal("resubmitModal");
+      }
+
+      document.getElementById("reSave").addEventListener("click", function () {
+        hideErr("reErr");
+        if (!resubDoc) return;
+        var title = document.getElementById("reTitle").value.trim();
+        var file = document.getElementById("reFile").files[0];
+        if (!title) { showErr("reErr", "文档标题为必填项"); return; }
+        if (!file) { showErr("reErr", "请选择修改后的文件（新版本将覆盖旧版本）"); return; }
+        var btn = this;
+        btnLoading(btn, "提交中…");
+        API.resubmitDocument(resubDoc.id, { title: title, fileName: file.name, sizeMB: file.size / 1048576 })
+          .then(function () {
+            App.closeModal("resubmitModal");
+            App.showToast("已重新提交审核", "success");
+            load();
+          })
+          .catch(function (err) {
+            showErr("reErr", err.message || "提交失败");
+          })
+          .finally(function () { btnRestore(btn); });
+      });
+
+      // 弹窗关闭
+      document.querySelectorAll("[data-close]").forEach(function (btn) {
+        btn.addEventListener("click", function () { App.closeModal(btn.dataset.close); });
+      });
+
+      load();
+    })();
+  </script>
+</body>
+</html>

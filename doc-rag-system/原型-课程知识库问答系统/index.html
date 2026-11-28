@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 · 课程知识库问答系统</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .login-wrap .reveal{animation-delay:.05s}
+  .login-panel .reveal{animation-delay:.15s}
+</style>
+</head>
+<body>
+  <div class="login-wrap">
+    <!-- 左侧品牌区 -->
+    <section class="login-hero">
+      <div class="login-brand reveal">
+        <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+        <div class="brand-text"><strong>课程知识库问答系统</strong><span>原型演示 · 模拟数据</span></div>
+      </div>
+      <h2 class="reveal d1">基于课程资料的问答，<br>有依据，可核实。</h2>
+      <ul class="login-points">
+        <li class="reveal d2"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>答案附带来源引用：文档名与位置，随时翻回讲义核实</span></li>
+        <li class="reveal d3"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>教师提交、管理员审核后，资料才成为问答依据，无依据不编造</span></li>
+        <li class="reveal d4"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>检索为空或服务不可用时明确降级提示，基础功能始终可用</span></li>
+      </ul>
+    </section>
+
+    <!-- 右侧表单区 -->
+    <section class="login-panel">
+      <div class="login-card reveal">
+        <div class="login-tabs" role="tablist">
+          <button class="login-tab active" id="tabLogin" type="button" role="tab" aria-selected="true">登录</button>
+          <button class="login-tab" id="tabRegister" type="button" role="tab" aria-selected="false">学生注册</button>
+        </div>
+
+        <!-- 登录表单 -->
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label class="field-label" for="loginUsername">用户名<span class="req">*</span></label>
+            <input class="input" id="loginUsername" type="text" placeholder="请输入用户名" autocomplete="username">
+            <p class="field-error" id="loginErr"></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="loginPassword">密码<span class="req">*</span></label>
+            <input class="input" id="loginPassword" type="password" placeholder="请输入密码" autocomplete="current-password">
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" id="loginBtn" type="submit">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            <span>登 录</span>
+          </button>
+          <div class="demo-accounts" aria-label="演示账号一键填充">
+            <button class="chip" type="button" data-fill="student1">学生</button>
+            <button class="chip" type="button" data-fill="teacher1">教师</button>
+            <button class="chip" type="button" data-fill="admin1">管理员</button>
+          </div>
+          <p class="login-footnote">演示账号密码均为 123456<br>教师与管理员为预置账号，仅学生开放自助注册</p>
+        </form>
+
+        <!-- 注册表单（默认隐藏） -->
+        <form id="registerForm" hidden novalidate>
+          <div class="field">
+            <label class="field-label" for="regUsername">用户名<span class="req">*</span></label>
+            <input class="input" id="regUsername" type="text" placeholder="设置登录用户名（唯一）" autocomplete="username">
+            <p class="field-error" id="regErrUser"></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="regName">昵称</label>
+            <input class="input" id="regName" type="text" placeholder="选填，默认同用户名">
+          </div>
+          <div class="field">
+            <label class="field-label" for="regPassword">密码<span class="req">*</span></label>
+            <input class="input" id="regPassword" type="password" placeholder="至少 6 位" autocomplete="new-password">
+            <p class="field-error" id="regErrPass"></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="regPassword2">确认密码<span class="req">*</span></label>
+            <input class="input" id="regPassword2" type="password" placeholder="再次输入密码" autocomplete="new-password">
+            <p class="field-error" id="regErr2"></p>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" id="regBtn" type="submit">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+            <span>注册学生账号</span>
+          </button>
+          <p class="login-footnote">注册后角色固定为学生；如需教师/管理员权限请联系管理员预置账号</p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <script src="mock.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var App = window.App, API = window.API;
+      var tabLogin = document.getElementById("tabLogin");
+      var tabRegister = document.getElementById("tabRegister");
+      var loginForm = document.getElementById("loginForm");
+      var registerForm = document.getElementById("registerForm");
+
+      function switchTab(isLogin) {
+        tabLogin.classList.toggle("active", isLogin);
+        tabRegister.classList.toggle("active", !isLogin);
+        tabLogin.setAttribute("aria-selected", isLogin);
+        tabRegister.setAttribute("aria-selected", !isLogin);
+        loginForm.hidden = !isLogin;
+        registerForm.hidden = isLogin;
+      }
+      tabLogin.addEventListener("click", function () { switchTab(true); });
+      tabRegister.addEventListener("click", function () { switchTab(false); });
+
+      // 演示账号一键填充
+      document.querySelectorAll(".demo-accounts .chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.getElementById("loginUsername").value = chip.dataset.fill;
+          document.getElementById("loginPassword").value = "123456";
+          hideErr("loginErr");
+        });
+      });
+
+      function showErr(id, msg) { var el = document.getElementById(id); el.textContent = msg; el.classList.add("show"); }
+      function hideErr(id) { var el = document.getElementById(id); el.textContent = ""; el.classList.remove("show"); }
+
+      // 登录：失败统一提示“用户名或密码错误”，不区分具体哪项
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        hideErr("loginErr");
+        var username = document.getElementById("loginUsername").value.trim();
+        var password = document.getElementById("loginPassword").value;
+        if (!username || !password) { showErr("loginErr", "请输入用户名和密码"); return; }
+        var btn = document.getElementById("loginBtn");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span><span>登录中…</span>';
+        API.login({ username: username, password: password })
+          .then(function (u) {
+            App.saveUser(u);
+            App.showToast("欢迎回来，" + u.name, "success");
+            setTimeout(function () { location.href = App.HOME[u.role]; }, 500);
+          })
+          .catch(function (err) {
+            showErr("loginErr", err.message || "用户名或密码错误");
+            btn.disabled = false;
+            btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span>登 录</span>';
+          });
+      });
+
+      // 注册：角色固定学生；用户名唯一；密码至少 6 位
+      registerForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        hideErr("regErrUser"); hideErr("regErrPass"); hideErr("regErr2");
+        var username = document.getElementById("regUsername").value.trim();
+        var name = document.getElementById("regName").value.trim();
+        var p1 = document.getElementById("regPassword").value;
+        var p2 = document.getElementById("regPassword2").value;
+        var bad = false;
+        if (!username) { showErr("regErrUser", "用户名为必填项"); bad = true; }
+        if (!p1 || p1.length < 6) { showErr("regErrPass", "密码长度至少 6 位"); bad = true; }
+        if (p1 !== p2) { showErr("regErr2", "两次输入的密码不一致"); bad = true; }
+        if (bad) return;
+        var btn = document.getElementById("regBtn");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span><span>注册中…</span>';
+        API.register({ username: username, password: p1, name: name })
+          .then(function (u) {
+            App.showToast("注册成功，请登录", "success");
+            document.getElementById("loginUsername").value = u.username;
+            document.getElementById("loginPassword").value = "";
+            switchTab(true);
+            document.getElementById("loginUsername").focus();
+          })
+          .catch(function (err) {
+            showErr("regErrUser", err.message || "注册失败");
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg><span>注册学生账号</span>';
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

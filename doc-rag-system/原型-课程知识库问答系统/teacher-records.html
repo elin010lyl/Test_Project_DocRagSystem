@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>问答与反馈 · 课程知识库问答系统</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .teacher-records-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+  .teacher-records-stat-num{font-size:24px;font-family:var(--font-display);font-weight:600;line-height:1.4}
+  .teacher-records-stat-label{font-size:12.5px;color:var(--text-sub)}
+  .teacher-records-q{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .teacher-records-ro{font-size:12.5px}
+  .teacher-records-meta{margin-top:16px}
+  .teacher-records-stack{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+  .teacher-records-loading{text-align:center;padding:36px 0;color:var(--text-faint)}
+</style>
+</head>
+<body data-page="teacher-records" data-role="teacher">
+  <aside class="app-nav">
+    <div class="nav-brand">
+      <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+      <div class="brand-text"><strong>课程知识库</strong><span>有依据 · 可核实</span></div>
+    </div>
+    <div class="nav-role">教师通道</div>
+    <nav class="nav-list">
+      <a class="nav-item" data-nav="teacher-docs" href="teacher-docs.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg><span>我的文档</span></a>
+      <a class="nav-item active" data-nav="teacher-records" href="teacher-records.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>问答与反馈</span></a>
+    </nav>
+    <div class="nav-foot">
+      <div class="nav-user"><span class="avatar" id="navAvatar"></span>
+        <div class="nav-user-meta"><strong id="navUserName"></strong><span id="navRoleName"></span></div></div>
+      <button class="btn btn-ghost btn-sm nav-logout" id="logoutBtn" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>退出登录</span></button>
+    </div>
+  </aside>
+
+  <main class="app-content">
+    <div class="page-header reveal">
+      <div>
+        <h1>问答与反馈</h1>
+        <p class="page-sub">全部学生问答记录与反馈（只读），用于了解学生常见疑问点</p>
+      </div>
+    </div>
+
+    <div class="alert alert-info reveal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>教师为只读视图：可查看全部学生的问答与反馈；反馈复核操作仅管理员可执行。</span></div>
+
+    <div class="teacher-records-stats reveal d1">
+      <div class="card card-pad">
+        <div class="teacher-records-stat-num" id="statTotal">—</div>
+        <div class="teacher-records-stat-label">总问答数</div>
+      </div>
+      <div class="card card-pad">
+        <div class="teacher-records-stat-num" id="statNoEvidence">—</div>
+        <div class="teacher-records-stat-label">无依据提示次数</div>
+      </div>
+      <div class="card card-pad">
+        <div class="teacher-records-stat-num" id="statFeedback">—</div>
+        <div class="teacher-records-stat-label">已收反馈数</div>
+      </div>
+    </div>
+
+    <div class="filter-bar reveal d1">
+      <input class="input" id="fKeyword" type="text" placeholder="搜索问题关键词">
+      <select class="select" id="fType">
+        <option value="all">全部类型</option>
+        <option value="normal">正常回答</option>
+        <option value="no_evidence">无依据提示</option>
+        <option value="model_unavailable">服务不可用</option>
+      </select>
+      <button class="btn btn-primary btn-sm" id="filterBtn" type="button">筛选</button>
+      <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">重置</button>
+    </div>
+
+    <div class="table-wrap reveal d2" id="recTableWrap">
+      <table class="table">
+        <thead>
+          <tr><th>编号</th><th>学生</th><th>问题</th><th>类型</th><th>反馈</th><th>提问时间</th><th>操作</th></tr>
+        </thead>
+        <tbody id="recordBody">
+          <tr><td colspan="7" class="teacher-records-loading"><span class="spinner"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty-state reveal d2" id="recEmpty" hidden>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <p>暂无问答记录</p>
+    </div>
+
+    <!-- 问答详情弹窗（只读） -->
+    <div class="modal-overlay" id="recordModal">
+      <div class="modal">
+        <div class="modal-head">
+          <h3>问答详情（只读）</h3>
+          <button class="modal-close" type="button" data-close="recordModal" aria-label="关闭"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+        </div>
+        <div class="modal-body" id="recordDetail"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="mock.js"></script>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      var App = window.App, API = window.API;
+      try { App.requireAuth("teacher"); } catch (e) { return; }
+
+      var cache = [];
+      var recordBody = document.getElementById("recordBody");
+
+      function rowHtml(r) {
+        var fbCell = r.feedback
+          ? App.fbTag(r.feedback.type) + '<div class="cell-sub">' + App.esc(r.feedback.comment || "") + "</div>"
+          : '<span class="cell-sub">未反馈</span>';
+        return "<tr>"
+          + '<td class="cell-no">' + App.qaNo(r.id) + "</td>"
+          + "<td>" + App.esc(r.studentName) + "</td>"
+          + '<td class="cell-title"><div class="teacher-records-q" title="' + App.esc(r.question) + '">' + App.esc(r.question) + "</div></td>"
+          + "<td>" + App.typeTag(r.type) + "</td>"
+          + "<td>" + fbCell + "</td>"
+          + "<td>" + App.esc(r.askedAt) + "</td>"
+          + '<td><div class="actions-cell"><button class="btn btn-ghost btn-sm view" type="button" data-id="' + r.id + '">' + App.icon("eye", "icon icon-sm") + "<span>查看</span></button></div></td>"
+          + "</tr>";
+      }
+
+      function load() {
+        recordBody.innerHTML = '<tr><td colspan="7" class="teacher-records-loading"><span class="spinner"></span></td></tr>';
+        API.fetchAllRecords({
+          keyword: document.getElementById("fKeyword").value.trim(),
+          type: document.getElementById("fType").value
+        }).then(function (list) {
+          var hasRows = list.length > 0;
+          document.getElementById("recTableWrap").hidden = !hasRows;
+          document.getElementById("recEmpty").hidden = hasRows;
+          recordBody.innerHTML = hasRows ? list.map(rowHtml).join("") : "";
+        });
+      }
+
+      // 统计基于全量数据，不随筛选变化；结果同时缓存供详情弹窗查询
+      API.fetchAllRecords({}).then(function (list) {
+        cache = list;
+        document.getElementById("statTotal").textContent = list.length;
+        document.getElementById("statNoEvidence").textContent = list.filter(function (r) { return r.type === "no_evidence"; }).length;
+        document.getElementById("statFeedback").textContent = list.filter(function (r) { return !!r.feedback; }).length;
+      });
+
+      document.getElementById("filterBtn").addEventListener("click", load);
+      document.getElementById("fKeyword").addEventListener("keydown", function (e) { if (e.key === "Enter") load(); });
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        document.getElementById("fKeyword").value = "";
+        document.getElementById("fType").value = "all";
+        load();
+      });
+
+      // 查看详情（事件委托）
+      recordBody.addEventListener("click", function (e) {
+        var v = e.target.closest(".view");
+        if (v) openRecord(v.dataset.id);
+      });
+
+      function sourceCard(s) {
+        return '<div class="source-card">'
+          + '<div class="source-head">' + App.icon("link-2", "icon icon-sm")
+          + "<span>" + App.esc(s.docTitle) + "</span>"
+          + '<span class="source-loc">' + App.esc(s.location) + "</span>"
+          + '<button class="source-toggle" type="button">展开摘录</button></div>'
+          + '<div class="source-snippet">' + App.esc(s.snippet || "") + "</div>"
+          + "</div>";
+      }
+
+      function openRecord(id) {
+        var r = cache.find(function (x) { return x.id === id; });
+        if (!r) return;
+        var html = '<div class="alert alert-info teacher-records-ro">' + App.icon("eye") + "<span>教师只读：此页不可反馈或复核</span></div>";
+        html += '<dl class="meta-grid teacher-records-meta">';
+        html += "<dt>编号</dt><dd>" + App.qaNo(r.id) + "</dd>";
+        html += "<dt>学生</dt><dd>" + App.esc(r.studentName) + "</dd>";
+        html += "<dt>提问时间</dt><dd>" + App.esc(r.askedAt) + "</dd>";
+        html += "<dt>类型</dt><dd>" + App.typeTag(r.type) + "</dd>";
+        if (r.feedback) {
+          html += "<dt>反馈</dt><dd>" + App.fbTag(r.feedback.type) + "</dd>";
+          html += "<dt>反馈备注</dt><dd>" + App.esc(r.feedback.comment || "—") + "</dd>";
+          html += "<dt>反馈时间</dt><dd>" + App.esc(r.feedback.createdAt) + "</dd>";
+        } else {
+          html += '<dt>反馈</dt><dd><span class="cell-sub">未反馈</span></dd>';
+        }
+        html += "</dl>";
+        html += '<div class="teacher-records-stack">';
+        html += '<div class="qa-q">' + App.esc(r.question) + "</div>";
+        if (r.type === "normal") {
+          html += '<div class="qa-a">' + App.esc(r.answer || "") + "</div>";
+          html += '<div class="source-list">' + (r.sources || []).map(sourceCard).join("") + "</div>";
+        } else if (r.type === "no_evidence") {
+          html += '<div class="degraded">' + App.icon("search") + '<div><strong>知识库中没有找到相关依据</strong></div></div>';
+        } else {
+          html += '<div class="degraded danger">' + App.icon("alert-triangle") + '<div><strong>回答服务暂不可用</strong></div></div>';
+        }
+        html += "</div>";
+        document.getElementById("recordDetail").innerHTML = html;
+        App.openModal("recordModal");
+      }
+
+      // 来源摘录展开/收起（事件委托）
+      document.getElementById("recordDetail").addEventListener("click", function (e) {
+        var t = e.target.closest(".source-toggle");
+        if (!t) return;
+        var card = t.closest(".source-card");
+        card.classList.toggle("expanded");
+        t.textContent = card.classList.contains("expanded") ? "收起摘录" : "展开摘录";
+      });
+
+      // 弹窗关闭
+      document.querySelectorAll("[data-close]").forEach(function (btn) {
+        btn.addEventListener("click", function () { App.closeModal(btn.dataset.close); });
+      });
+
+      load();
+    })();
+  </script>
+</body>
+</html>

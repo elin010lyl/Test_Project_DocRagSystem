@@ -1,0 +1,530 @@
+{
+ "DR-001": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 6, \"username\": \"DR_t001_1128\", \"name\": \"测试学生一\", \"role\": \"student\"}}",
+  "pass": true,
+  "note": "注册 DR_t001_1128"
+ },
+ "DR-005": {
+  "status": 400,
+  "body": "{\"code\": \"A0301\", \"message\": \"用户名已存在，请重新输入\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-006": {
+  "status": 400,
+  "body": "{\"code\": \"A0300\", \"message\": \"密码长度至少 6 位\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-007": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 7, \"username\": \"DR_t003_1128\", \"name\": \"DR_t003_1128\", \"role\": \"student\"}}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-008": {
+  "status": 400,
+  "body": "{\"code\": \"A0300\", \"message\": \"用户名为必填项\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-009": {
+  "status": 400,
+  "body": "{\"code\": \"A0300\", \"message\": \"用户名为必填项\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-002": {
+  "status": 200,
+  "body": "{\"code\":\"OK\",\"message\":\"成功\",\"data\":{\"id\":3,\"username\":\"student1\",\"name\":\"小明\",\"role\":\"student\"}}",
+  "pass": true,
+  "note": "Set-Cookie=JSESSIONID=4E38DA49C596A9329CB396ED06971FCF; Path=/; HttpOnl"
+ },
+ "DR-010": {
+  "status": 400,
+  "body": "{\"code\": \"A0302\", \"message\": \"用户名或密码错误\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-011": {
+  "status": 400,
+  "body": "{\"code\": \"A0302\", \"message\": \"用户名或密码错误\", \"data\": null}",
+  "pass": true,
+  "note": "与DR-010提示一致性"
+ },
+ "DR-012": {
+  "status": 400,
+  "body": "{\"code\": \"A0300\", \"message\": \"请输入用户名\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-013": {
+  "status": 401,
+  "body": "{\"code\": \"A0001\", \"message\": \"请先登录\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-015": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 3, \"username\": \"student1\", \"name\": \"小明\", \"role\": \"student\"}}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-014": {
+  "status": 401,
+  "body": "{\"code\": \"A0001\", \"message\": \"请先登录\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-016": {
+  "status": 403,
+  "body": "{\"code\": \"A0002\", \"message\": \"没有权限执行该操作\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-017": {
+  "status": 403,
+  "body": "{\"code\": \"A0002\", \"message\": \"没有权限执行该操作\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-018": {
+  "status": 403,
+  "body": "{\"code\": \"A0002\", \"message\": \"没有权限执行该操作\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-019": {
+  "status": 403,
+  "body": "{\"code\": \"A0002\", \"message\": \"没有权限执行该操作\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-020": {
+  "status": 403,
+  "body": "{\"code\": \"A0002\", \"message\": \"没有权限执行该操作\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-021": {
+  "status": 403,
+  "body": "{\"code\": \"A0002\", \"message\": \"没有权限执行该操作\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-022": {
+  "status": 403,
+  "body": "{\"code\": \"A0002\", \"message\": \"没有权限执行该操作\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-023": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 10, \"title\": \"DR_文档一\", \"fileName\": \"DR.md\", \"fileFormat\": \"md\", \"fileSize\": 150, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"draft\", \"deleted\": null, \"rejectReason\": null, \"failReason\": null, \"excerpt\": null, \"createdAt\": null, \"submittedAt\": null, \"publishedAt\": null}}",
+  "pass": true,
+  "note": "doc1=10"
+ },
+ "DR-024": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 11, \"title\": \"DR_文档二\", \"fileName\": \"DR.docx\", \"fileFormat\": \"docx\", \"fileSize\": 15, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"draft\", \"deleted\": null, \"rejectReason\": null, \"failReason\": null, \"excerpt\": null, \"createdAt\": null, \"submittedAt\": null, \"publishedAt\": null}}",
+  "pass": true,
+  "note": "doc2=11"
+ },
+ "DR-025": {
+  "status": 400,
+  "body": "{\"code\": \"B0101\", \"message\": \"文档标题为必填项\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-026": {
+  "status": 400,
+  "body": "{\"code\": \"B0101\", \"message\": \"文档标题为必填项\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-027": {
+  "status": 400,
+  "body": "{\"code\": \"B0102\", \"message\": \"文件缺少扩展名：仅支持 .docx/.md/.pptx\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-028": {
+  "status": 400,
+  "body": "{\"code\": \"B0102\", \"message\": \"不支持的文件格式 .pdf：首批仅支持 .docx/.md，补充支持 .pptx，.pdf 本期不支持\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-029": {
+  "status": 400,
+  "body": "{\"code\": \"B0102\", \"message\": \"不支持的文件格式 .exe：首批仅支持 .docx/.md，补充支持 .pptx，.pdf 本期不支持\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-030": {
+  "status": 400,
+  "body": "{\"code\": \"B0103\", \"message\": \"文件超过大小上限：单份不能超过 20MB\", \"data\": null}",
+  "pass": true,
+  "note": "size=22544384"
+ },
+ "DR-031": {
+  "status": 400,
+  "body": "{\"code\": \"A0300\", \"message\": \"请选择要上传的文件\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-032": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": [{\"id\": 10, \"title\": \"DR_文档一\", \"fileName\": \"DR.md\", \"fileFormat\": \"md\", \"fileSize\": 150, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"draft\", \"deleted\": false, \"rejectReason\": null, \"failReason\": null, \"excerpt\": null, \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": null, \"publishedAt\": null}, {\"id\": 11, \"title\": \"DR_文档二\", \"fileName\": \"DR.docx\", \"fileFormat\": \"docx\", \"fileSize\": 15, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"draft\", \"deleted\": false, \"rejectReason\": null, \"failReason\": null, \"excerpt\": null, \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": null, \"publishedAt\": null}, {\"id\": 5, \"title\": \"第4章 图与遍历\", \"fileName\": \"数据结构-第4章-图与遍历.md\", \"fileFormat\": \"md\", \"fileSize\": 1701, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"published\", \"deleted\": false, \"rejectReason\": null, \"failReason\": null, \"excerpt\": \"图（Graph）由顶点集 V 和边集 E 组成，记作 G=(V,E)。边没有方向的图称为无向图，边有方向的图称为有向图。若任意两个顶点之间都有边相连，则称为完全图。\", \"createdAt\": \"2026-11-20 21:01\", \"submittedAt\": \"2026-11-20 21:01\", \"publishedAt\": \"2026-11-20 21:02\"}, {\"id\": 6, \"title\": \"第5章 排序算法\", \"fileName\": \"数据结构-第5章-排序算法.docx\", \"fileFormat\": \"docx\", \"fileSize\": 1684, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"published\", \"deleted\": false, \"rejectReason\": null, \"failReason\": null, \"excerpt\": \"排序是将一组数据按照某种规则重新排列的过程。评价排序算法的两个重要指标是时间复杂度与稳定性：稳定性指排序后相等元素的相对先后顺序保持不变。\", \"createdAt\": \"2026-11-20 21:01\", \"submittedAt\": \"2026-11-20 21:01\", \"publishedAt\": \"2026-11-20 21:02\"}, {\"id\": 7, \"",
+  "pass": true,
+  "note": "teacher2列表=[]"
+ },
+ "DR-033": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 10, \"title\": \"DR_文档一\", \"fileName\": \"DR.md\", \"fileFormat\": \"md\", \"fileSize\": 150, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"pending\", \"deleted\": false, \"rejectReason\": null, \"failReason\": null, \"excerpt\": null, \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": \"2026-11-28 21:16\", \"publishedAt\": null}}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-034": {
+  "status": 400,
+  "body": "{\"code\": \"B0104\", \"message\": \"不能重复提交审核：仅草稿状态的文档可提交\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-035": {
+  "status": 403,
+  "body": "{\"code\":\"A0002\",\"message\":\"无权限操作他人文档\",\"data\":null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-036": {
+  "status": 400,
+  "body": "{\"code\": \"B0105\", \"message\": \"文档不存在或已删除\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-037": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": [{\"id\": 10, \"title\": \"DR_文档一\", \"fileName\": \"DR.md\", \"fileFormat\": \"md\", \"fileSize\": 150, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"pending\", \"deleted\": false, \"rejectReason\": null, \"failReason\": null, \"excerpt\": null, \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": \"2026-11-28 21:16\", \"publishedAt\": null}, {\"id\": 8, \"title\": \"第7章 补充讲义：哈希表\", \"fileName\": \"demo-doc-a.md\", \"fileFormat\": \"md\", \"fileSize\": 1315, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"pending\", \"deleted\": false, \"rejectReason\": null, \"failReason\": null, \"excerpt\": null, \"createdAt\": \"2026-11-20 21:01\", \"submittedAt\": \"2026-11-20 21:01\", \"publishedAt\": null}]}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-038": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 10, \"title\": \"DR_文档一\", \"fileName\": \"DR.md\", \"fileFormat\": \"md\", \"fileSize\": 150, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"parsing\", \"deleted\": false, \"rejectReason\": null, \"failReason\": null, \"excerpt\": null, \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": \"2026-11-28 21:16\", \"publishedAt\": null}}",
+  "pass": true,
+  "note": "最终状态=published"
+ },
+ "DR-039": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 11, \"title\": \"DR_文档二\", \"fileName\": \"DR.docx\", \"fileFormat\": \"docx\", \"fileSize\": 15, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"rejected\", \"deleted\": false, \"rejectReason\": \"DR_驳回测试：内容过短\", \"failReason\": null, \"excerpt\": null, \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": \"2026-11-28 21:16\", \"publishedAt\": null}}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-040": {
+  "status": 400,
+  "body": "{\"code\": \"B0107\", \"message\": \"驳回原因必填，请填写原因\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-041": {
+  "status": 400,
+  "body": "{\"code\": \"B0107\", \"message\": \"驳回原因必填，请填写原因\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-042": {
+  "status": 400,
+  "body": "{\"code\": \"A0300\", \"message\": \"缺少审核结论（approve 必填）\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-043": {
+  "status": 403,
+  "body": "{\"code\": \"B0106\", \"message\": \"不能审核本人上传的文档\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-044": {
+  "status": 409,
+  "body": "{\"code\": \"B0108\", \"message\": \"该文档已被处理，请刷新列表后查看最新状态\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-045": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 11, \"title\": \"DR_文档二v2\", \"fileName\": \"DR2v2.md\", \"fileFormat\": \"md\", \"fileSize\": 70, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"pending\", \"deleted\": false, \"rejectReason\": \"DR_驳回测试：内容过短\", \"failReason\": null, \"excerpt\": null, \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": \"2026-11-28 21:16\", \"publishedAt\": null}}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-046": {
+  "status": 400,
+  "body": "{\"code\": \"B0105\", \"message\": \"仅【已驳回】状态的文档可以修改重传\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-047": {
+  "status": 400,
+  "body": "{\"code\": \"B0101\", \"message\": \"文档标题为必填项\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-048": {
+  "status": 400,
+  "body": "{\"code\": \"B0102\", \"message\": \"不支持的文件格式 .pdf：首批仅支持 .docx/.md，补充支持 .pptx，.pdf 本期不支持\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-049": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": [{\"id\": 13, \"title\": \"DR_文档五\", \"fileName\": \"DR.md\", \"fileFormat\": \"md\", \"fileSize\": 150, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"rejected\", \"deleted\": false, \"rejectReason\": \"DR_构造重传校验\", \"failReason\": null, \"excerpt\": null, \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": \"2026-11-28 21:16\", \"publishedAt\": null}, {\"id\": 12, \"title\": \"DR_文档三\", \"fileName\": \"DR.md\", \"fileFormat\": \"md\", \"fileSize\": 150, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"pending\", \"deleted\": false, \"rejectReason\": null, \"failReason\": null, \"excerpt\": null, \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": \"2026-11-28 21:16\", \"publishedAt\": null}, {\"id\": 10, \"title\": \"DR_文档一\", \"fileName\": \"DR.md\", \"fileFormat\": \"md\", \"fileSize\": 150, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"published\", \"deleted\": false, \"rejectReason\": null, \"failReason\": null, \"excerpt\": \"青花瓷烧制工艺记载：DRUNIQUE1128明代青花使用进口钴料苏麻离青\", \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": \"2026-11-28 21:16\", \"publishedAt\": \"2026-11-28 21:16\"}, {\"id\": 11, \"title\": \"DR_文档二v2\", \"fileName\": \"DR2v2.md\", \"fileFormat\": \"md\", \"fileSize\": 70, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"pending\", \"deleted\": false, \"rejectReason\": \"DR_驳回测试：内容过短\", \"failReason\": null, \"excerpt\": null, \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": \"2026-11-28 21:16\", \"publishedAt\": null}, {\"id\": 5, \"title\": \"第4章 图与遍历\", \"fileName\": \"数据结构-第4章-图与遍历.md\", \"fileFormat\": \"md\", \"fileSize\": 1701, \"uploaderId\": 1, \"",
+  "pass": true,
+  "note": ""
+ },
+ "DR-050": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 10, \"title\": \"DR_文档一\", \"fileName\": \"DR.md\", \"fileFormat\": \"md\", \"fileSize\": 150, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"offline\", \"deleted\": false, \"rejectReason\": null, \"failReason\": null, \"excerpt\": \"青花瓷烧制工艺记载：DRUNIQUE1128明代青花使用进口钴料苏麻离青\", \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": \"2026-11-28 21:16\", \"publishedAt\": \"2026-11-28 21:16\"}}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-051": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"recordId\": 10, \"recordSaved\": true, \"answerType\": \"no_evidence\", \"answer\": null, \"message\": \"知识库中没有找到与该问题相关的课程资料，请换个问法，或确认相关资料已提交并审核发布\", \"sources\": []}}",
+  "pass": true,
+  "note": "answerType=no_evidence sources=[]"
+ },
+ "DR-052": {
+  "status": 400,
+  "body": "{\"code\": \"B0105\", \"message\": \"当前状态不允许该操作（文档当前状态：rejected）\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-053": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 10, \"title\": \"DR_文档一\", \"fileName\": \"DR.md\", \"fileFormat\": \"md\", \"fileSize\": 150, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"parsing\", \"deleted\": false, \"rejectReason\": null, \"failReason\": null, \"excerpt\": \"青花瓷烧制工艺记载：DRUNIQUE1128明代青花使用进口钴料苏麻离青\", \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": \"2026-11-28 21:16\", \"publishedAt\": \"2026-11-28 21:16\"}}",
+  "pass": true,
+  "note": "最终状态=published"
+ },
+ "DR-054": {
+  "status": 400,
+  "body": "{\"code\": \"B0105\", \"message\": \"当前状态不允许该操作（文档当前状态：published）\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-055": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 14, \"title\": \"DR_文档四\", \"fileName\": \"DR.md\", \"fileFormat\": \"md\", \"fileSize\": 150, \"uploaderId\": 1, \"uploaderName\": \"演示教师\", \"status\": \"draft\", \"deleted\": true, \"rejectReason\": null, \"failReason\": null, \"excerpt\": null, \"createdAt\": \"2026-11-28 21:16\", \"submittedAt\": null, \"publishedAt\": null}}",
+  "pass": true,
+  "note": "doc4=14"
+ },
+ "DR-056": {
+  "status": 400,
+  "body": "{\"code\": \"B0105\", \"message\": \"该文档已删除，不可再执行任何操作\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-057": {
+  "status": 200,
+  "body": "青花瓷烧制工艺记载：DRUNIQUE11",
+  "pass": true,
+  "note": "CT=text/plain;charset=UTF-8 CD=inline; filename=\"=?UTF-8?Q?DR.md?=\"; filename*=UTF-8''DR.md"
+ },
+ "DR-058": {
+  "status": 403,
+  "body": "{\"code\":\"A0002\",\"message\":\"教师仅可查看本人上传的文档\",\"data\":null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-059": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"recordId\": 11, \"recordSaved\": true, \"answerType\": \"normal\", \"answer\": \"结论：青花瓷烧制工艺使用进口钴料苏麻离青。\\n\\n说明：根据《DR_文档一》中的记载，明代青花瓷使用的钴料是进口的苏麻离青 [1]。\", \"message\": null, \"sources\": [{\"qaRecordId\": 11, \"docTitle\": \"DR_文档一\", \"location\": \"DR_文档一\", \"snippet\": \"青花瓷烧制工艺记载：DRUNIQUE1128明代青花使用进口钴料苏麻离青\", \"seq\": 1}, {\"qaRecordId\": 11, \"docTitle\": \"DR_文档一\", \"location\": \"DR_文档一\", \"snippet\": \"第二节：釉色与烧成温度曲线。\", \"seq\": 2}]}}",
+  "pass": true,
+  "note": "recordId=11 sources=2"
+ },
+ "DR-060": {
+  "status": 400,
+  "body": "{\"code\": \"B0201\", \"message\": \"问题不能为空，请输入要提问的内容\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-061": {
+  "status": 400,
+  "body": "{\"code\": \"B0201\", \"message\": \"问题不能为空，请输入要提问的内容\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-062": {
+  "status": 400,
+  "body": "{\"code\": \"A0300\", \"message\": \"问题内容不能超过 500 字\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-063": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"recordId\": 12, \"recordSaved\": true, \"answerType\": \"no_evidence\", \"answer\": null, \"message\": \"知识库中没有找到与该问题相关的课程资料，请换个问法，或确认相关资料已提交并审核发布\", \"sources\": []}}",
+  "pass": true,
+  "note": "answerType=no_evidence"
+ },
+ "DR-064": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"recordId\": 13, \"recordSaved\": true, \"answerType\": \"no_evidence\", \"answer\": null, \"message\": \"知识库中没有找到与该问题相关的课程资料，请换个问法，或确认相关资料已提交并审核发布\", \"sources\": []}}",
+  "pass": true,
+  "note": "recordId=13"
+ },
+ "DR-065": {
+  "status": 400,
+  "body": "{\"code\": \"B0201\", \"message\": \"问题不能为空，请输入要提问的内容\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-066": {
+  "status": 500,
+  "body": "{\"code\": \"S0002\", \"message\": \"服务器开小差了，请稍后重试\", \"data\": null}",
+  "pass": false,
+  "note": "预期4xx，实际=500（SUS-01）"
+ },
+ "DR-067": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": [{\"id\": 11, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"青花瓷烧制工艺使用什么钴料？请结合课程资料回答\", \"answerType\": \"normal\", \"answer\": \"结论：青花瓷烧制工艺使用进口钴料苏麻离青。\\n\\n说明：根据《DR_文档一》中的记载，明代青花瓷使用的钴料是进口的苏麻离青 [1]。\", \"createdAt\": \"2026-11-28T21:16:31\", \"sources\": [{\"qaRecordId\": 11, \"docTitle\": \"DR_文档一\", \"location\": \"DR_文档一\", \"snippet\": \"青花瓷烧制工艺记载：DRUNIQUE1128明代青花使用进口钴料苏麻离青\", \"seq\": 1}, {\"qaRecordId\": 11, \"docTitle\": \"DR_文档一\", \"location\": \"DR_文档一\", \"snippet\": \"第二节：釉色与烧成温度曲线。\", \"seq\": 2}], \"feedback\": null}, {\"id\": 10, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"青花瓷烧制工艺使用什么钴料\", \"answerType\": \"no_evidence\", \"answer\": null, \"createdAt\": \"2026-11-28T21:16:26\", \"sources\": [], \"feedback\": null}]}",
+  "pass": true,
+  "note": "命中记录=True"
+ },
+ "DR-068": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": [{\"id\": 11, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"青花瓷烧制工艺使用什么钴料？请结合课程资料回答\", \"answerType\": \"normal\", \"answer\": \"结论：青花瓷烧制工艺使用进口钴料苏麻离青。\\n\\n说明：根据《DR_文档一》中的记载，明代青花瓷使用的钴料是进口的苏麻离青 [1]。\", \"createdAt\": \"2026-11-28T21:16:31\", \"sources\": [{\"qaRecordId\": 11, \"docTitle\": \"DR_文档一\", \"location\": \"DR_文档一\", \"snippet\": \"青花瓷烧制工艺记载：DRUNIQUE1128明代青花使用进口钴料苏麻离青\", \"seq\": 1}, {\"qaRecordId\": 11, \"docTitle\": \"DR_文档一\", \"location\": \"DR_文档一\", \"snippet\": \"第二节：釉色与烧成温度曲线。\", \"seq\": 2}], \"feedback\": null}, {\"id\": 10, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"青花瓷烧制工艺使用什么钴料\", \"answerType\": \"no_evidence\", \"answer\": null, \"createdAt\": \"2026-11-28T21:16:26\", \"sources\": [], \"feedback\": null}]}",
+  "pass": true,
+  "note": "条数=2"
+ },
+ "DR-069": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": [{\"id\": 12, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问\", \"answerType\": \"no_evidence\", \"answer\": null, \"createdAt\": \"2026-11-28T21:16:31\", \"sources\": [], \"feedback\": null}, {\"id\": 13, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"量子色动力学在勾股定理证明中的应用步骤是什么\", \"answerType\": \"no_evidence\", \"answer\": null, \"createdAt\": \"2026-11-28T21:16:31\", \"sources\": [], \"feedback\": null}, {\"id\": 10, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"青花瓷烧制工艺使用什么钴料\", \"answerType\": \"no_evidence\", \"answer\": null, \"createdAt\": \"2026-11-28T21:16:26\", \"sources\": [], \"feedback\": null}, {\"id\": 6, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"什么是哈夫曼编码？\", \"answerType\": \"no_evidence\", \"answer\": null, \"createdAt\": \"2026-11-20T21:02:57\", \"sources\": [], \"feedback\": null}, {\"id\": 7, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"二叉树是啥意思\", \"answerType\": \"no_evidence\", \"answer\": null, \"createdAt\": \"2026-11-20T21:02:57\", \"sources\": [], \"feedback\": null}, {\"id\": 2, \"stud",
+  "pass": true,
+  "note": "条数=6"
+ },
+ "DR-070": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": [{\"id\": 11, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"青花瓷烧制工艺使用什么钴料？请结合课程资料回答\", \"answerType\": \"normal\", \"answer\": \"结论：青花瓷烧制工艺使用进口钴料苏麻离青。\\n\\n说明：根据《DR_文档一》中的记载，明代青花瓷使用的钴料是进口的苏麻离青 [1]。\", \"createdAt\": \"2026-11-28T21:16:31\", \"sources\": [{\"qaRecordId\": 11, \"docTitle\": \"DR_文档一\", \"location\": \"DR_文档一\", \"snippet\": \"青花瓷烧制工艺记载：DRUNIQUE1128明代青花使用进口钴料苏麻离青\", \"seq\": 1}, {\"qaRecordId\": 11, \"docTitle\": \"DR_文档一\", \"location\": \"DR_文档一\", \"snippet\": \"第二节：釉色与烧成温度曲线。\", \"seq\": 2}], \"feedback\": null}, {\"id\": 12, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问\", \"answerType\": \"no_evidence\", \"answer\": null, \"createdAt\": \"2026-11-28T21:16:31\", \"sources\": [], \"feedback\": null}, {\"id\": 13, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"量子色动力学在勾股定理证明中的应用步骤是什么\", \"answerType\": \"no_evidence\", \"answer\": null, \"createdAt\": \"2026-11-28T21:16:31\", \"sources\": [], \"feedback\": null}, {\"id\": 10, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"青花瓷烧制工艺使用什么钴料\", \"answerType\": \"",
+  "pass": true,
+  "note": "from>to返回条数=?（SUS-02观察）"
+ },
+ "DR-071": {
+  "status": 400,
+  "body": "{\"code\": \"A0300\", \"message\": \"时间参数 from 格式应为 yyyy-MM-dd\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-072": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": [{\"id\": 11, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"青花瓷烧制工艺使用什么钴料？请结合课程资料回答\", \"answerType\": \"normal\", \"answer\": \"结论：青花瓷烧制工艺使用进口钴料苏麻离青。\\n\\n说明：根据《DR_文档一》中的记载，明代青花瓷使用的钴料是进口的苏麻离青 [1]。\", \"createdAt\": \"2026-11-28T21:16:31\", \"sources\": [{\"qaRecordId\": 11, \"docTitle\": \"DR_文档一\", \"location\": \"DR_文档一\", \"snippet\": \"青花瓷烧制工艺记载：DRUNIQUE1128明代青花使用进口钴料苏麻离青\", \"seq\": 1}, {\"qaRecordId\": 11, \"docTitle\": \"DR_文档一\", \"location\": \"DR_文档一\", \"snippet\": \"第二节：釉色与烧成温度曲线。\", \"seq\": 2}], \"feedback\": null}, {\"id\": 12, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问问\", \"answerType\": \"no_evidence\", \"answer\": null, \"createdAt\": \"2026-11-28T21:16:31\", \"sources\": [], \"feedback\": null}, {\"id\": 13, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"量子色动力学在勾股定理证明中的应用步骤是什么\", \"answerType\": \"no_evidence\", \"answer\": null, \"createdAt\": \"2026-11-28T21:16:31\", \"sources\": [], \"feedback\": null}, {\"id\": 10, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"青花瓷烧制工艺使用什么钴料\", \"answerType\": \"",
+  "pass": true,
+  "note": "条数=13"
+ },
+ "DR-073": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 4, \"qaRecordId\": 11, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"青花瓷烧制工艺使用什么钴料？请结合课程资料回答\", \"type\": \"useful\", \"comment\": \"DR_反馈测试\", \"createdAt\": \"2026-11-28T21:16:31\", \"reviewStatus\": \"pending\", \"reviewerName\": null, \"reviewedAt\": null}}",
+  "pass": true,
+  "note": "fb1=4"
+ },
+ "DR-074": {
+  "status": 409,
+  "body": "{\"code\": \"B0302\", \"message\": \"该回答已提交过反馈，同一问答限提交一条\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-075": {
+  "status": 400,
+  "body": "{\"code\": \"B0301\", \"message\": \"请先选择反馈类型：有用或没用\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-076": {
+  "status": 400,
+  "body": "{\"code\": \"B0301\", \"message\": \"请先选择反馈类型：有用或没用\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-077": {
+  "status": 400,
+  "body": "{\"code\": \"A0300\", \"message\": \"缺少问答记录 ID（qaRecordId 必填）\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-078": {
+  "status": 403,
+  "body": "{\"code\": \"B0401\", \"message\": \"仅本人问答记录可反馈或查看\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-079": {
+  "status": 400,
+  "body": "{\"code\": \"A0300\", \"message\": \"备注不能超过 500 字\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-080": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 5, \"qaRecordId\": 13, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"量子色动力学在勾股定理证明中的应用步骤是什么\", \"type\": \"useless\", \"comment\": \"字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字\", \"createdAt\": \"2026-11-28T21:16:32\", \"reviewStatus\": \"pending\", \"reviewerName\": null, \"reviewedAt\": null}}",
+  "pass": true,
+  "note": "comment=500字"
+ },
+ "DR-081": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": {\"id\": 4, \"qaRecordId\": 11, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"青花瓷烧制工艺使用什么钴料？请结合课程资料回答\", \"type\": \"useful\", \"comment\": \"DR_反馈测试\", \"createdAt\": \"2026-11-28T21:16:31\", \"reviewStatus\": \"confirmed\", \"reviewerName\": \"演示管理员\", \"reviewedAt\": \"2026-11-28T21:16:32\"}}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-082": {
+  "status": 409,
+  "body": "{\"code\": \"B0303\", \"message\": \"该反馈已复核过，请刷新列表后查看最新状态\", \"data\": null}",
+  "pass": true,
+  "note": ""
+ },
+ "DR-083": {
+  "status": 200,
+  "body": "{\"code\": \"OK\", \"message\": \"成功\", \"data\": [{\"id\": 5, \"qaRecordId\": 13, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"量子色动力学在勾股定理证明中的应用步骤是什么\", \"type\": \"useless\", \"comment\": \"字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字字\", \"createdAt\": \"2026-11-28T21:16:32\", \"reviewStatus\": \"pending\", \"reviewerName\": null, \"reviewedAt\": null}, {\"id\": 4, \"qaRecordId\": 11, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"青花瓷烧制工艺使用什么钴料？请结合课程资料回答\", \"type\": \"useful\", \"comment\": \"DR_反馈测试\", \"createdAt\": \"2026-11-28T21:16:31\", \"reviewStatus\": \"confirmed\", \"reviewerName\": \"演示管理员\", \"reviewedAt\": \"2026-11-28T21:16:32\"}, {\"id\": 3, \"qaRecordId\": 9, \"studentId\": 4, \"studentName\": \"student02\", \"question\": \"遍历方式\", \"type\": \"useless\", \"comment\": \"不详细\", \"createdAt\": \"2026-11-20T22:39:13\", \"reviewStatus\": \"pending\", \"reviewerName\": null, \"reviewedAt\": null}, {\"id\": 2, \"qaRecordId\": 8, \"studentId\": 3, \"studentName\": \"小明\", \"question\": \"顺序表\", \"type\": \"useful\", \"comment\": \"希望有更具体的例子可以看\", \"createdAt\": \"2026-11-20T21:16:35\", \"reviewStatus\": \"pending\", \"reviewerName\": nul",
+  "pass": true,
+  "note": ""
+ },
+ "DR-084": {
+  "status": 200,
+  "body": "DB qa_source=2 行, API sources=2 条",
+  "pass": true,
+  "note": ""
+ },
+ "DR-085": {
+  "status": 200,
+  "body": "audit_log actions=下架、复核反馈、审核通过、审核驳回、提交审核、解析成功、逻辑删除、重新上架",
+  "pass": true,
+  "note": "缺失=[]"
+ },
+ "DR-086": {
+  "status": 200,
+  "body": "$2a$10$Mj/d/aG/MgVM5c9JtEtXeOA0pOStc0F298aUa7dx03yGDSRUyTBY6",
+  "pass": true,
+  "note": "BCrypt前缀"
+ },
+ "DR-087": {
+  "status": 200,
+  "body": "no_evidence\t1",
+  "pass": true,
+  "note": ""
+ },
+ "DR-088": {
+  "status": 200,
+  "body": "{\"code\":\"OK\",\"message\":\"成功\",\"data\":{\"recordId\":15,\"recordSaved\":true,\"answerType\":\"normal\",\"answer\":\"结论：青花瓷烧制工艺使用进口钴料苏麻离青。\\n\\n说明：根据《DR_文档一》中的记载，明代青花瓷使用的钴料为进口的苏麻离青 [1]。\",\"message\":null,\"sources\":[{\"qaRecordId\":15,\"docTitle\":\"DR_文档一\",\"location\":\"DR_文档一\",\"snippet\":\"青花瓷烧制工艺记载：DRUNIQUE1128明代青花使用进口钴料苏麻离青\",\"seq\":1},{\"qaRecordId\":15,\"docTitle\":\"DR_文档一\",\"location\":\"DR_文档一\",\"snippet\":\"第二节：釉色与烧成温度曲线。\",\"seq\":2}]}}",
+  "pass": true,
+  "note": "重启后 answerType=normal（重启后无报错、链路恢复）"
+ },
+ "DR-003": {
+  "status": 200,
+  "body": "{\"code\":\"OK\",\"message\":\"成功\",\"data\":{\"id\":1,\"username\":\"teacher1\",\"name\":\"演示教师\",\"role\":\"teacher\"}}",
+  "pass": true,
+  "note": "teacher1 登录 role=teacher"
+ },
+ "DR-004": {
+  "status": 200,
+  "body": "{\"code\":\"OK\",\"message\":\"成功\",\"data\":{\"id\":2,\"username\":\"admin1\",\"name\":\"演示管理员\",\"role\":\"admin\"}}",
+  "pass": true,
+  "note": "admin1 登录 role=admin"
+ }
+}

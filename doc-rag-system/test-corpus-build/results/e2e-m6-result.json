@@ -1,0 +1,254 @@
+﻿[
+    {
+        "step":  "student GET /documents/my -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "student POST /reviews -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "student GET /documents/all -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "student GET /records/all -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "student GET /feedbacks/all -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "student POST offline -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "student POST feedback review -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "teacher POST /reviews -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "teacher GET /documents/all -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "teacher POST offline -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "teacher POST feedback review -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "teacher POST /qa/ask -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "teacher GET /records/all -\u003e OK",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "teacher GET /feedbacks/all -\u003e OK",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "unauth GET /documents/my -\u003e A0001",
+        "pass":  true,
+        "detail":  "code=A0001",
+        "data":  null
+    },
+    {
+        "step":  "create draft doc for transition tests",
+        "pass":  true,
+        "detail":  "id=19 status=draft",
+        "data":  null
+    },
+    {
+        "step":  "invalid: draft -\u003e offline -\u003e B0105",
+        "pass":  true,
+        "detail":  "code=B0105",
+        "data":  null
+    },
+    {
+        "step":  "invalid: draft -\u003e approve -\u003e B0108",
+        "pass":  true,
+        "detail":  "code=B0108",
+        "data":  null
+    },
+    {
+        "step":  "valid: draft -\u003e pending",
+        "pass":  true,
+        "detail":  "status=pending",
+        "data":  null
+    },
+    {
+        "step":  "invalid: pending -\u003e submit -\u003e B0104",
+        "pass":  true,
+        "detail":  "code=B0104",
+        "data":  null
+    },
+    {
+        "step":  "invalid: pending -\u003e offline -\u003e B0105",
+        "pass":  true,
+        "detail":  "code=B0105",
+        "data":  null
+    },
+    {
+        "step":  "valid: pending -\u003e rejected",
+        "pass":  true,
+        "detail":  "status=rejected",
+        "data":  null
+    },
+    {
+        "step":  "invalid: rejected -\u003e offline -\u003e B0105",
+        "pass":  true,
+        "detail":  "code=B0105",
+        "data":  null
+    },
+    {
+        "step":  "invalid: rejected -\u003e submit -\u003e B0104",
+        "pass":  true,
+        "detail":  "code=B0104",
+        "data":  null
+    },
+    {
+        "step":  "valid: rejected -\u003e pending (resubmit)",
+        "pass":  true,
+        "detail":  "status=pending",
+        "data":  null
+    },
+    {
+        "step":  "valid: pending -\u003e parsing (approve)",
+        "pass":  true,
+        "detail":  "status=parsing",
+        "data":  null
+    },
+    {
+        "step":  "valid: parsing -\u003e published (async parse)",
+        "pass":  true,
+        "detail":  "",
+        "data":  null
+    },
+    {
+        "step":  "invalid: published -\u003e submit -\u003e B0104",
+        "pass":  true,
+        "detail":  "code=B0104",
+        "data":  null
+    },
+    {
+        "step":  "invalid: published -\u003e approve -\u003e B0108",
+        "pass":  true,
+        "detail":  "code=B0108",
+        "data":  null
+    },
+    {
+        "step":  "valid: published -\u003e offline",
+        "pass":  true,
+        "detail":  "status=offline",
+        "data":  null
+    },
+    {
+        "step":  "invalid: offline -\u003e submit -\u003e B0104",
+        "pass":  true,
+        "detail":  "code=B0104",
+        "data":  null
+    },
+    {
+        "step":  "invalid: offline -\u003e approve -\u003e B0108",
+        "pass":  true,
+        "detail":  "code=B0108",
+        "data":  null
+    },
+    {
+        "step":  "valid: offline -\u003e parsing (republish)",
+        "pass":  true,
+        "detail":  "status=parsing",
+        "data":  null
+    },
+    {
+        "step":  "valid: republish parsing -\u003e published",
+        "pass":  true,
+        "detail":  "",
+        "data":  null
+    },
+    {
+        "step":  "valid: published -\u003e deleted",
+        "pass":  true,
+        "detail":  "deleted=True",
+        "data":  null
+    },
+    {
+        "step":  "invalid: deleted -\u003e offline -\u003e B0105",
+        "pass":  true,
+        "detail":  "code=B0105",
+        "data":  null
+    },
+    {
+        "step":  "invalid: deleted -\u003e delete again -\u003e B0105",
+        "pass":  true,
+        "detail":  "code=B0105",
+        "data":  null
+    },
+    {
+        "step":  "concurrent review: one OK one B0108 (got OK / B0108)",
+        "pass":  true,
+        "detail":  "",
+        "data":  null
+    },
+    {
+        "step":  "reject without reason -\u003e B0107",
+        "pass":  true,
+        "detail":  "code=B0107",
+        "data":  null
+    },
+    {
+        "step":  "reject with empty reason -\u003e B0107",
+        "pass":  true,
+        "detail":  "code=B0107",
+        "data":  null
+    },
+    {
+        "step":  "reject with reason -\u003e rejected",
+        "pass":  true,
+        "detail":  "status=rejected",
+        "data":  null
+    },
+    {
+        "step":  "teacher cannot review own doc -\u003e A0002",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    }
+]

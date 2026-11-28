@@ -1,0 +1,136 @@
+﻿[
+    {
+        "step":  "upload stack.md",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "submit -\u003e pending (AC-doc-01)",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "teacher cannot review doc (AC-doc-07)",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "admin approve",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "async parse -\u003e published (AC-doc-04)",
+        "pass":  true,
+        "detail":  "",
+        "data":  null
+    },
+    {
+        "step":  "ask Q1 normal with sources (AC-qa-01)",
+        "pass":  true,
+        "detail":  "type=normal srcs=5 recordId=22",
+        "data":  {
+                     "answerType":  "normal",
+                     "recordId":  22,
+                     "sources":  [
+                                     {
+                                         "docTitle":  "第3章 栈与队列",
+                                         "location":  "3.1 栈的定义与特性"
+                                     },
+                                     {
+                                         "docTitle":  "第3章 栈与队列",
+                                         "location":  "3.1 栈的定义与特性"
+                                     },
+                                     {
+                                         "docTitle":  "第3章 栈与队列",
+                                         "location":  "3.1 栈的定义与特性"
+                                     },
+                                     {
+                                         "docTitle":  "第3章 栈与队列",
+                                         "location":  "3.1 栈的定义与特性"
+                                     },
+                                     {
+                                         "docTitle":  "第3章 栈与队列",
+                                         "location":  "3.1 栈的定义与特性"
+                                     }
+                                 ],
+                     "answerPreview":  "栈的核心特性是后进先出（LIFO）的操作原则。这是通过以下基本操作体现的：入栈（push）将元素压入栈顶；出栈（pop）将栈顶元素弹出；取栈顶元素（peek）只读取栈顶元素但不弹出；判断栈是否为空（i"
+                 }
+    },
+    {
+        "step":  "feedback saved (AC-fb-01)",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "duplicate feedback rejected (B0302)",
+        "pass":  true,
+        "detail":  "code=B0302",
+        "data":  null
+    },
+    {
+        "step":  "teacher cannot review feedback (AC-fb-02)",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "admin review -\u003e confirmed",
+        "pass":  true,
+        "detail":  "code=OK",
+        "data":  null
+    },
+    {
+        "step":  "re-review rejected (B0303)",
+        "pass":  true,
+        "detail":  "code=B0303",
+        "data":  null
+    },
+    {
+        "step":  "teacher sees feedback on record (AC-fb-01)",
+        "pass":  true,
+        "detail":  "",
+        "data":  null
+    },
+    {
+        "step":  "teacher sees review status in feedback list (AC-fb-01)",
+        "pass":  true,
+        "detail":  "",
+        "data":  null
+    },
+    {
+        "step":  "student filter keyword hits (AC-rec-01)",
+        "pass":  true,
+        "detail":  "rows=7",
+        "data":  null
+    },
+    {
+        "step":  "student filter date=today hits",
+        "pass":  true,
+        "detail":  "rows=21",
+        "data":  null
+    },
+    {
+        "step":  "student filter date\u003c=yesterday excludes new record",
+        "pass":  true,
+        "detail":  "rows=0",
+        "data":  null
+    },
+    {
+        "step":  "student cannot access /records/all (AC-rec-02)",
+        "pass":  true,
+        "detail":  "code=A0002",
+        "data":  null
+    },
+    {
+        "step":  "admin filter keyword hits",
+        "pass":  true,
+        "detail":  "rows=7",
+        "data":  null
+    }
+]
