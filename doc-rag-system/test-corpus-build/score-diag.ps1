@@ -2,7 +2,8 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Net.Http
 $dir = 'C:\Users\Administrator\Desktop\doc-rag-system-workspace\doc-rag-system\test-corpus-build'
-$key = '168187e9c30d478d8d9870c190045df7.fg6idkpbu2qlKRuh'
+$key = $env:GLM_API_KEY
+if (-not $key) { Write-Error '缺少环境变量 GLM_API_KEY（智谱 API Key），请先设置后重试'; exit 1 }
 
 $idx = Get-Content "$dir\..\backend\vector-store\index.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 $questions = [System.IO.File]::ReadAllLines("$dir\questions.txt", [System.Text.Encoding]::UTF8) | Where-Object { $_.Trim() }
