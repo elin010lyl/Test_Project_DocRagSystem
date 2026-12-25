@@ -11,8 +11,8 @@ spring:
     import: optional:classpath:application-local.yml
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    # 本机 MySQL 8，库 doc_rag_system（7 张表已执行，见 doc_rag_system.sql）
-    url: jdbc:mysql://localhost:3307/doc_rag_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    # 本机 MySQL（实际执行环境为 5.7@3306，库 doc_rag_system，7 张表已执行，见 doc_rag_system.sql）
+    url: jdbc:mysql://localhost:3306/doc_rag_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: root
     password: "123456"
   servlet:
